@@ -32,7 +32,7 @@ func main() {
 	_, _ = c.SMS.Pattern(ctx, &irnoti.SMSPatternParams{Code: "k3f9a2", To: "09121234567", Params: map[string]any{"code": "4821"}})
 	_, _ = c.Email.Send(ctx, &irnoti.EmailSendParams{From: "noreply@example.com", To: "ali@example.com", Subject: "Hi", Text: "Hello"})
 	_, _ = c.Verify.Create(ctx, &irnoti.VerifyCreateParams{To: "09121234567"})
-	_, _ = c.AI.Chat(ctx, &irnoti.AIChatParams{Model: "gpt-fast", Messages: []irnoti.ChatMessage{{Role: "user", Content: "Hello"}}})
+	_, _ = c.AI.Chat(ctx, &irnoti.AIChatParams{Messages: []irnoti.ChatMessage{{Role: "user", Content: "Hello"}}})
 
 	var apiErr *irnoti.APIError
 	if errors.As(err, &apiErr) && apiErr.IsInsufficientBalance() {

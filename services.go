@@ -79,11 +79,11 @@ func (s *SMS) Scheduled(ctx context.Context) (any, error) {
 	return s.t.call(ctx, op{"GET", "/sms/scheduled", nil, nil}, nil, nil, nil)
 }
 
-// CancelBatch: لغو دستهٔ زمان‌بندی‌شده.
+// CancelBatch: لغو دسته زمان‌بندی‌شده.
 //
 // POST /sms/batches/{id}/cancel · scope sms.send
 //
-// پیام‌های ارسال‌نشدهٔ یک دسته را لغو و هزینهٔ آن‌ها را برمی‌گرداند.
+// پیام‌های ارسال‌نشده یک دسته را لغو و هزینه آن‌ها را برمی‌گرداند.
 func (s *SMS) CancelBatch(ctx context.Context, id string) (any, error) {
 	return s.t.call(ctx, op{"POST", "/sms/batches/{id}/cancel", nil, nil}, []string{id}, nil, nil)
 }
@@ -92,12 +92,12 @@ func (s *SMS) CancelBatch(ctx context.Context, id string) (any, error) {
 //
 // POST /sms/batches/{id}/pause · scope sms.send
 //
-// آزادسازی نوبت‌های بعدی یک دستهٔ تدریجی را متوقف می‌کند.
+// آزادسازی نوبت‌های بعدی یک دسته تدریجی را متوقف می‌کند.
 func (s *SMS) BatchPause(ctx context.Context, id string) (any, error) {
 	return s.t.call(ctx, op{"POST", "/sms/batches/{id}/pause", nil, nil}, []string{id}, nil, nil)
 }
 
-// BatchResume: ادامهٔ ارسال تدریجی.
+// BatchResume: ادامه ارسال تدریجی.
 //
 // POST /sms/batches/{id}/resume · scope sms.send
 //
@@ -221,11 +221,11 @@ func (s *Phonebook) RemoveGroupMembers(ctx context.Context, id string, p *Phoneb
 	return s.t.call(ctx, op{"POST", "/phonebook/groups/{id}/members/remove", nil, nil}, []string{id}, p, nil)
 }
 
-// ListContacts: همهٔ مخاطبان.
+// ListContacts: همه مخاطبان.
 //
 // GET /phonebook/contacts · scope phonebook.read
 //
-// همهٔ افراد دفترچه (پیامک، ایمیل، دستگاه‌های اپ، فرم‌ها).
+// همه افراد دفترچه (پیامک، ایمیل، دستگاه‌های اپ، فرم‌ها).
 func (s *Phonebook) ListContacts(ctx context.Context, p *PhonebookListContactsParams) (any, error) {
 	return s.t.call(ctx, op{"GET", "/phonebook/contacts", []string{"q", "groupless", "page", "pageSize", "take", "after"}, nil}, nil, p, nil)
 }
@@ -243,7 +243,7 @@ func (s *Phonebook) CreateContact(ctx context.Context, p *PhonebookCreateContact
 //
 // POST /phonebook/contacts/delete · scope phonebook.write
 //
-// چند مخاطب را از همهٔ گروه‌ها، ایمیل و دستگاه‌ها حذف می‌کند.
+// چند مخاطب را از همه گروه‌ها، ایمیل و دستگاه‌ها حذف می‌کند.
 func (s *Phonebook) DeleteContacts(ctx context.Context, p *PhonebookDeleteContactsParams) (any, error) {
 	return s.t.call(ctx, op{"POST", "/phonebook/contacts/delete", nil, nil}, nil, p, nil)
 }
@@ -278,7 +278,7 @@ func (s *Broker) List(ctx context.Context) (any, error) {
 	return s.t.call(ctx, op{"GET", "/broker/bots", nil, nil}, nil, nil, nil)
 }
 
-// Get: مشاهدهٔ یک ربات.
+// Get: مشاهده یک ربات.
 //
 // GET /broker/bots/{id} · scope broker.read
 //
@@ -381,7 +381,7 @@ func (s *Broker) DeleteWebhook(ctx context.Context, id string) (any, error) {
 //
 // POST /broker/bots/{id}/move · scope broker.write
 //
-// ربات را به یک پروژهٔ سازمانی منتقل می‌کند.
+// ربات را به یک پروژه سازمانی منتقل می‌کند.
 func (s *Broker) Move(ctx context.Context, id string, p *BrokerMoveParams) (any, error) {
 	return s.t.call(ctx, op{"POST", "/broker/bots/{id}/move", nil, nil}, []string{id}, p, nil)
 }
@@ -402,7 +402,7 @@ func (s *Wallet) Get(ctx context.Context) (any, error) {
 //
 // GET /wallet/transactions · scope wallet.read
 //
-// تاریخچهٔ تراکنش‌های مالی (شارژ، کسر، بازگشت).
+// تاریخچه تراکنش‌های مالی (شارژ، کسر، بازگشت).
 func (s *Wallet) Transactions(ctx context.Context, p *WalletTransactionsParams) (any, error) {
 	return s.t.call(ctx, op{"GET", "/wallet/transactions", []string{"page", "pageSize"}, nil}, nil, p, nil)
 }
@@ -441,7 +441,7 @@ func (s *Email) ListOutbound(ctx context.Context, p *EmailListOutboundParams) (a
 //
 // POST /email/outbound/{id}/cancel · scope email.send
 //
-// نامهٔ زمان‌بندی‌شدهٔ هنوز ارسال‌نشده را لغو و هزینه را برمی‌گرداند.
+// نامه زمان‌بندی‌شده هنوز ارسال‌نشده را لغو و هزینه را برمی‌گرداند.
 func (s *Email) Cancel(ctx context.Context, id string) (any, error) {
 	return s.t.call(ctx, op{"POST", "/email/outbound/{id}/cancel", nil, nil}, []string{id}, nil, nil)
 }
@@ -522,7 +522,7 @@ func (s *Email) CheckDomain(ctx context.Context, id string) (any, error) {
 //
 // POST /email/mailboxes · scope email.manage
 //
-// برای دامنهٔ خود صندوق (و زیرمجموعه) بسازید.
+// برای دامنه خود صندوق (و زیرمجموعه) بسازید.
 func (s *Email) CreateMailbox(ctx context.Context, p *EmailCreateMailboxParams) (any, error) {
 	return s.t.call(ctx, op{"POST", "/email/mailboxes", nil, nil}, nil, p, nil)
 }
@@ -549,7 +549,7 @@ func (s *Email) AddSuppression(ctx context.Context, p *EmailAddSuppressionParams
 //
 // GET /email/me · scope email.read
 //
-// اشتراک فعال، سقف‌ها، سهمیهٔ ماهانه، بستهٔ ارسال و موجودی کیف پول برای ایمیل.
+// اشتراک فعال، سقف‌ها، سهمیه ماهانه، بسته ارسال و موجودی کیف پول برای ایمیل.
 func (s *Email) Me(ctx context.Context) (any, error) {
 	return s.t.call(ctx, op{"GET", "/email/me", nil, nil}, nil, nil, nil)
 }
@@ -585,16 +585,16 @@ func (s *Email) OutboundCSV(ctx context.Context, p *EmailOutboundCSVParams) (any
 //
 // GET /email/counts · scope email.read
 //
-// تعداد نامهٔ خوانده‌نشده به تفکیک پوشه و دسته، به‌همراه ستاره‌دارها و پیش‌نویس‌ها.
+// تعداد نامه خوانده‌نشده به تفکیک پوشه و دسته، به‌همراه ستاره‌دارها و پیش‌نویس‌ها.
 func (s *Email) Counts(ctx context.Context, p *EmailCountsParams) (any, error) {
 	return s.t.call(ctx, op{"GET", "/email/counts", []string{"mailboxId"}, nil}, nil, p, nil)
 }
 
-// Thread: رشتهٔ گفتگو.
+// Thread: رشته گفتگو.
 //
 // GET /email/threads/{threadId} · scope email.read
 //
-// همهٔ نامه‌های یک گفتگو به ترتیب زمان.
+// همه نامه‌های یک گفتگو به ترتیب زمان.
 func (s *Email) Thread(ctx context.Context, threadId string) (any, error) {
 	return s.t.call(ctx, op{"GET", "/email/threads/{threadId}", nil, nil}, []string{threadId}, nil, nil)
 }
@@ -617,7 +617,7 @@ func (s *Email) CheckSender(ctx context.Context, id string) (any, error) {
 	return s.t.call(ctx, op{"POST", "/email/messages/{id}/check-sender", nil, nil}, []string{id}, nil, nil)
 }
 
-// SaveDraft: ذخیرهٔ پیش‌نویس.
+// SaveDraft: ذخیره پیش‌نویس.
 //
 // POST /email/drafts · scope email.manage
 //
@@ -630,7 +630,7 @@ func (s *Email) SaveDraft(ctx context.Context, p *EmailSaveDraftParams) (any, er
 //
 // POST /email/messages/empty · scope email.manage
 //
-// همهٔ نامه‌های پوشهٔ `trash` یا `spam` را برای همیشه حذف می‌کند.
+// همه نامه‌های پوشه `trash` یا `spam` را برای همیشه حذف می‌کند.
 func (s *Email) EmptyFolder(ctx context.Context, p *EmailEmptyFolderParams) (any, error) {
 	return s.t.call(ctx, op{"POST", "/email/messages/empty", nil, nil}, nil, p, nil)
 }
@@ -648,7 +648,7 @@ func (s *Email) Sync(ctx context.Context, p *EmailSyncParams) (any, error) {
 //
 // GET /email/mailboxes · scope email.read
 //
-// صندوق‌های سازمانی و حساب‌های شخصی متصل‌شدهٔ شما، و صندوق‌هایی که به شما تخصیص داده شده است.
+// صندوق‌های سازمانی و حساب‌های شخصی متصل‌شده شما، و صندوق‌هایی که به شما تخصیص داده شده است.
 func (s *Email) ListMailboxes(ctx context.Context) (any, error) {
 	return s.t.call(ctx, op{"GET", "/email/mailboxes", nil, nil}, nil, nil, nil)
 }
@@ -666,7 +666,7 @@ func (s *Email) MailboxSettings(ctx context.Context, id string) (any, error) {
 //
 // PATCH /email/mailboxes/{id} · scope email.manage
 //
-// نام نمایشی، امضا، پاسخ خودکار، تخصیص به همکار و سهمیهٔ فضا را تغییر می‌دهد.
+// نام نمایشی، امضا، پاسخ خودکار، تخصیص به همکار و سهمیه فضا را تغییر می‌دهد.
 func (s *Email) UpdateMailbox(ctx context.Context, id string, p *EmailUpdateMailboxParams) (any, error) {
 	return s.t.call(ctx, op{"PATCH", "/email/mailboxes/{id}", nil, nil}, []string{id}, p, nil)
 }
@@ -684,7 +684,7 @@ func (s *Email) ResetMailboxPassword(ctx context.Context, id string, p *EmailRes
 //
 // DELETE /email/mailboxes/{id} · scope email.manage
 //
-// صندوق و همهٔ نامه‌های آن را حذف می‌کند.
+// صندوق و همه نامه‌های آن را حذف می‌کند.
 func (s *Email) DeleteMailbox(ctx context.Context, id string) (any, error) {
 	return s.t.call(ctx, op{"DELETE", "/email/mailboxes/{id}", nil, nil}, []string{id}, nil, nil)
 }
@@ -702,7 +702,7 @@ func (s *Email) GetDomain(ctx context.Context, id string) (any, error) {
 //
 // PUT /email/domains/{id}/catch-all · scope email.manage
 //
-// نامهٔ ارسال‌شده به هر نشانی ناموجود دامنه را به یک صندوق می‌رساند.
+// نامه ارسال‌شده به هر نشانی ناموجود دامنه را به یک صندوق می‌رساند.
 func (s *Email) SetCatchAll(ctx context.Context, id string, p *EmailSetCatchAllParams) (any, error) {
 	return s.t.call(ctx, op{"PUT", "/email/domains/{id}/catch-all", nil, nil}, []string{id}, p, nil)
 }
@@ -711,7 +711,7 @@ func (s *Email) SetCatchAll(ctx context.Context, id string, p *EmailSetCatchAllP
 //
 // DELETE /email/domains/{id} · scope email.manage
 //
-// دامنه با همهٔ صندوق‌ها، نام‌های مستعار و نامه‌هایش حذف می‌شود.
+// دامنه با همه صندوق‌ها، نام‌های مستعار و نامه‌هایش حذف می‌شود.
 func (s *Email) DeleteDomain(ctx context.Context, id string) (any, error) {
 	return s.t.call(ctx, op{"DELETE", "/email/domains/{id}", nil, nil}, []string{id}, nil, nil)
 }
@@ -792,7 +792,7 @@ func (s *Email) DeleteContact(ctx context.Context, id string) (any, error) {
 //
 // GET /email/contacts.csv · scope email.read
 //
-// همهٔ مخاطبین به‌صورت فایل CSV.
+// همه مخاطبین به‌صورت فایل CSV.
 func (s *Email) ContactsCSV(ctx context.Context) (any, error) {
 	return s.t.call(ctx, op{"GET", "/email/contacts.csv", nil, nil}, nil, nil, nil)
 }
@@ -846,7 +846,7 @@ func (s *Email) UpdateLabel(ctx context.Context, id string, p *EmailUpdateLabelP
 //
 // DELETE /email/labels/{id} · scope email.manage
 //
-// برچسب را از همهٔ نامه‌ها برمی‌دارد.
+// برچسب را از همه نامه‌ها برمی‌دارد.
 func (s *Email) DeleteLabel(ctx context.Context, id string) (any, error) {
 	return s.t.call(ctx, op{"DELETE", "/email/labels/{id}", nil, nil}, []string{id}, nil, nil)
 }
@@ -855,7 +855,7 @@ func (s *Email) DeleteLabel(ctx context.Context, id string) (any, error) {
 //
 // GET /email/rules · scope email.read
 //
-// قوانین خودکار پردازش نامهٔ ورودی.
+// قوانین خودکار پردازش نامه ورودی.
 func (s *Email) ListRules(ctx context.Context) (any, error) {
 	return s.t.call(ctx, op{"GET", "/email/rules", nil, nil}, nil, nil, nil)
 }
@@ -891,7 +891,7 @@ func (s *Email) DeleteRule(ctx context.Context, id string) (any, error) {
 //
 // GET /email/templates · scope email.read
 //
-// قالب‌های ذخیره‌شدهٔ ارسال.
+// قالب‌های ذخیره‌شده ارسال.
 func (s *Email) ListTemplates(ctx context.Context) (any, error) {
 	return s.t.call(ctx, op{"GET", "/email/templates", nil, nil}, nil, nil, nil)
 }
@@ -990,7 +990,7 @@ func (s *Email) DeleteOtpRelay(ctx context.Context, id string) (any, error) {
 //
 // GET /email/sender-icon/{domain} · scope email.read
 //
-// تصویر نمادِ دامنهٔ فرستنده برای نمایش در صندوق.
+// تصویر نمادِ دامنه فرستنده برای نمایش در صندوق.
 func (s *Email) SenderIcon(ctx context.Context, domain string) (any, error) {
 	return s.t.call(ctx, op{"GET", "/email/sender-icon/{domain}", nil, nil}, []string{domain}, nil, nil)
 }
@@ -1011,16 +1011,16 @@ func (s *TTS) GetSay(ctx context.Context, p *TTSGetSayParams) (any, error) {
 //
 // POST /tts/say · scope tts.say · sandbox OK
 //
-// همان عملیات GET با بدنهٔ JSON؛ برای متن‌های بلند یا وقتی نمی‌خواهید متن در آدرس بیاید.
+// همان عملیات GET با بدنه JSON؛ برای متن‌های بلند یا وقتی نمی‌خواهید متن در آدرس بیاید.
 func (s *TTS) SayPost(ctx context.Context, p *TTSSayPostParams) (any, error) {
 	return s.t.call(ctx, op{"POST", "/tts/say", nil, nil}, nil, p, nil)
 }
 
-// Info: صداها، قالب‌ها و تعرفهٔ TTS.
+// Info: صداها، قالب‌ها و تعرفه TTS.
 //
 // GET /public/tts/info
 //
-// فهرست صداها و قالب‌های در دسترس، سقف‌ها و تعرفهٔ پایه؛ بدون کلید.
+// فهرست صداها و قالب‌های در دسترس، سقف‌ها و تعرفه پایه؛ بدون کلید.
 func (s *TTS) Info(ctx context.Context) (any, error) {
 	return s.t.call(ctx, op{"GET", "/public/tts/info", nil, nil}, nil, nil, nil)
 }
@@ -1099,7 +1099,7 @@ func (s *AI) Transcriptions(ctx context.Context, p *AITranscriptionsParams) (any
 //
 // POST /ai/decisions · scope ai.decide
 //
-// به چند پرسش دربارهٔ یک `state` با احتمال جواب می‌دهد؛ بدون متن تولیدی.
+// به چند پرسش درباره یک `state` با احتمال جواب می‌دهد؛ بدون متن تولیدی.
 func (s *AI) Decisions(ctx context.Context, p *AIDecisionsParams) (any, error) {
 	return s.t.call(ctx, op{"POST", "/ai/decisions", nil, nil}, nil, p, nil)
 }
@@ -1236,11 +1236,11 @@ func (s *Verify) Stats(ctx context.Context) (any, error) {
 	return s.t.call(ctx, op{"GET", "/verify/stats", nil, nil}, nil, nil, nil)
 }
 
-// PublicInfo: اطلاعات صفحهٔ تأیید.
+// PublicInfo: اطلاعات صفحه تأیید.
 //
 // GET /verify/{token}
 //
-// اطلاعات نمایشی یک نشست تأیید برای صفحهٔ عمومی (بدون کلید).
+// اطلاعات نمایشی یک نشست تأیید برای صفحه عمومی (بدون کلید).
 func (s *Verify) PublicInfo(ctx context.Context, token string) (any, error) {
 	return s.t.call(ctx, op{"GET", "/verify/{token}", nil, nil}, []string{token}, nil, nil)
 }
@@ -1254,7 +1254,7 @@ func (s *Verify) PublicConfirm(ctx context.Context, token string, p *VerifyPubli
 	return s.t.call(ctx, op{"POST", "/verify/{token}/confirm", nil, nil}, []string{token}, p, nil)
 }
 
-// PublicResend: ارسال دوبارهٔ کد.
+// PublicResend: ارسال دوباره کد.
 //
 // POST /verify/{token}/resend
 //
@@ -1275,7 +1275,7 @@ func (s *Services) Availability(ctx context.Context) (any, error) {
 	return s.t.call(ctx, op{"GET", "/services/availability", nil, nil}, nil, nil, nil)
 }
 
-// Prices: تعرفهٔ سرویس‌ها.
+// Prices: تعرفه سرویس‌ها.
 //
 // GET /services/prices · scope sms.read
 //
@@ -1297,7 +1297,7 @@ func (s *Services) IntlRates(ctx context.Context) (any, error) {
 //
 // GET /services/voicefile/files · scope sms.read
 //
-// فهرست پیام‌های صوتی آمادهٔ قابل پخش با `fileId` و عنوان.
+// فهرست پیام‌های صوتی آماده قابل پخش با `fileId` و عنوان.
 func (s *Services) Voicefiles(ctx context.Context) (any, error) {
 	return s.t.call(ctx, op{"GET", "/services/voicefile/files", nil, nil}, nil, nil, nil)
 }
@@ -1386,7 +1386,7 @@ func (s *Services) Cancel(ctx context.Context, product string, id string) (any, 
 // Voip groups the 5 voip calls.
 type Voip struct{ t *transport }
 
-// Price: تعرفهٔ تماس.
+// Price: تعرفه تماس.
 //
 // GET /voip/price · scope sms.read
 //
@@ -1404,7 +1404,7 @@ func (s *Voip) Call(ctx context.Context, p *VoipCallParams) (any, error) {
 	return s.t.call(ctx, op{"POST", "/voip/calls", nil, nil}, nil, p, nil)
 }
 
-// Calls: تاریخچهٔ تماس‌ها.
+// Calls: تاریخچه تماس‌ها.
 //
 // GET /voip/calls · scope sms.read
 //
@@ -1452,7 +1452,7 @@ func (s *LinkTracker) Holdouts(ctx context.Context) (any, error) {
 	return s.t.call(ctx, op{"GET", "/link-tracker/holdouts", nil, nil}, nil, nil, nil)
 }
 
-// HoldoutNow: تعیین فوری برندهٔ آزمون.
+// HoldoutNow: تعیین فوری برنده آزمون.
 //
 // POST /link-tracker/holdouts/{id}/send-now · scope sms.send
 //
@@ -1486,7 +1486,7 @@ type NumberBanks struct{ t *transport }
 //
 // GET /number-banks · scope sms.read
 //
-// بانک‌های شمارهٔ در دسترس برای ارسال هدفمند به مخاطبان خارج از دفترچهٔ شما.
+// بانک‌های شماره در دسترس برای ارسال هدفمند به مخاطبان خارج از دفترچه شما.
 func (s *NumberBanks) List(ctx context.Context) (any, error) {
 	return s.t.call(ctx, op{"GET", "/number-banks", nil, nil}, nil, nil, nil)
 }
@@ -1500,11 +1500,11 @@ func (s *NumberBanks) Facets(ctx context.Context, id string) (any, error) {
 	return s.t.call(ctx, op{"GET", "/number-banks/{id}/facets", nil, nil}, []string{id}, nil, nil)
 }
 
-// Quote: برآورد هزینهٔ ارسال از بانک.
+// Quote: برآورد هزینه ارسال از بانک.
 //
 // POST /number-banks/quote · scope sms.read
 //
-// هزینهٔ ارسال به `count` شمارهٔ فیلترشده را بدون ارسال محاسبه می‌کند.
+// هزینه ارسال به `count` شماره فیلترشده را بدون ارسال محاسبه می‌کند.
 func (s *NumberBanks) Quote(ctx context.Context, p *NumberBanksQuoteParams) (any, error) {
 	return s.t.call(ctx, op{"POST", "/number-banks/quote", nil, nil}, nil, p, nil)
 }
@@ -1513,7 +1513,7 @@ func (s *NumberBanks) Quote(ctx context.Context, p *NumberBanksQuoteParams) (any
 //
 // POST /number-banks/send · scope sms.send
 //
-// پیام را برای `count` شمارهٔ فیلترشده از بانک می‌فرستد؛ کارمزد بانک و هزینهٔ پیامک با هم کسر می‌شود.
+// پیام را برای `count` شماره فیلترشده از بانک می‌فرستد؛ کارمزد بانک و هزینه پیامک با هم کسر می‌شود.
 func (s *NumberBanks) Send(ctx context.Context, p *NumberBanksSendParams) (any, error) {
 	return s.t.call(ctx, op{"POST", "/number-banks/send", nil, nil}, nil, p, nil)
 }
@@ -1525,7 +1525,7 @@ type ProjectSMS struct{ t *transport }
 //
 // POST /project-sms/send · scope project.sms.send
 //
-// ارسال از بستهٔ پیامک پروژه (نه کیف پول شخصی).
+// ارسال از بسته پیامک پروژه (نه کیف پول شخصی).
 func (s *ProjectSMS) Send(ctx context.Context, p *ProjectSMSSendParams) (any, error) {
 	return s.t.call(ctx, op{"POST", "/project-sms/send", nil, nil}, nil, p, nil)
 }
@@ -1534,12 +1534,12 @@ func (s *ProjectSMS) Send(ctx context.Context, p *ProjectSMSSendParams) (any, er
 //
 // POST /project-sms/pattern · scope project.sms.send
 //
-// ارسال پیام الگو‌محور (مثل OTP) از بستهٔ پروژه.
+// ارسال پیام الگو‌محور (مثل OTP) از بسته پروژه.
 func (s *ProjectSMS) Pattern(ctx context.Context, p *ProjectSMSPatternParams) (any, error) {
 	return s.t.call(ctx, op{"POST", "/project-sms/pattern", nil, nil}, nil, p, nil)
 }
 
-// Quote: برآورد هزینهٔ پیامک پروژه.
+// Quote: برآورد هزینه پیامک پروژه.
 //
 // POST /project-sms/quote · scope project.sms.read
 //
@@ -1552,16 +1552,16 @@ func (s *ProjectSMS) Quote(ctx context.Context, p *ProjectSMSQuoteParams) (any, 
 //
 // GET /project-sms/messages · scope project.sms.read
 //
-// تاریخچهٔ پیامک‌های ارسالی پروژه، جدیدترین اول.
+// تاریخچه پیامک‌های ارسالی پروژه، جدیدترین اول.
 func (s *ProjectSMS) Messages(ctx context.Context, p *ProjectSMSMessagesParams) (any, error) {
 	return s.t.call(ctx, op{"GET", "/project-sms/messages", []string{"projectId", "take", "before"}, nil}, nil, p, nil)
 }
 
-// Usage: مصرف بستهٔ پروژه.
+// Usage: مصرف بسته پروژه.
 //
 // GET /project-sms/usage · scope project.sms.read
 //
-// باقی‌ماندهٔ بسته و مصرف پروژه.
+// باقی‌مانده بسته و مصرف پروژه.
 func (s *ProjectSMS) Usage(ctx context.Context, p *ProjectSMSUsageParams) (any, error) {
 	return s.t.call(ctx, op{"GET", "/project-sms/usage", []string{"projectId"}, nil}, nil, p, nil)
 }
@@ -1618,7 +1618,7 @@ func (s *Bots) Subscribers(ctx context.Context, id string, p *BotsSubscribersPar
 //
 // GET /botbuilder/bots/{id}/messages · scope bot.read
 //
-// تاریخچهٔ پیام‌هایی که ربات فرستاده.
+// تاریخچه پیام‌هایی که ربات فرستاده.
 func (s *Bots) Messages(ctx context.Context, id string, p *BotsMessagesParams) (any, error) {
 	return s.t.call(ctx, op{"GET", "/botbuilder/bots/{id}/messages", []string{"take", "before"}, nil}, []string{id}, p, nil)
 }
@@ -1707,7 +1707,7 @@ func (s *Push) UpdateApp(ctx context.Context, id string, p *PushUpdateAppParams)
 	return s.t.call(ctx, op{"PATCH", "/sdk-apps/{id}", nil, nil}, []string{id}, p, nil)
 }
 
-// AppCredential: جایگزینی اعتبارنامهٔ Firebase.
+// AppCredential: جایگزینی اعتبارنامه Firebase.
 //
 // PUT /sdk-apps/{id}/credential · scope broker.write
 //
@@ -1729,7 +1729,7 @@ func (s *Push) RotateApp(ctx context.Context, id string) (any, error) {
 //
 // POST /sdk-apps/{id}/move · scope broker.write
 //
-// اپ را به یک پروژهٔ سازمانی می‌برد.
+// اپ را به یک پروژه سازمانی می‌برد.
 func (s *Push) MoveApp(ctx context.Context, id string, p *PushMoveAppParams) (any, error) {
 	return s.t.call(ctx, op{"POST", "/sdk-apps/{id}/move", nil, nil}, []string{id}, p, nil)
 }
@@ -1774,7 +1774,7 @@ func (s *Push) DeleteDevice(ctx context.Context, id string, deviceId string) (an
 //
 // GET /sdk-apps/{id}/contacts · scope broker.write
 //
-// مخاطبان دفترچهٔ مالک را بر اساس موبایل/ایمیل/نام می‌یابد.
+// مخاطبان دفترچه مالک را بر اساس موبایل/ایمیل/نام می‌یابد.
 func (s *Push) ContactLookup(ctx context.Context, id string, p *PushContactLookupParams) (any, error) {
 	return s.t.call(ctx, op{"GET", "/sdk-apps/{id}/contacts", []string{"q"}, nil}, []string{id}, p, nil)
 }
@@ -1801,7 +1801,7 @@ func (s *Push) DeviceUnlink(ctx context.Context, id string, deviceId string) (an
 //
 // POST /sdk-apps/{id}/send · scope broker.write
 //
-// پوش را به همهٔ دستگاه‌ها، یک موضوع، شناسه‌ها، موبایل‌ها، گروه دفترچه یا یک بخش‌بندی می‌فرستد.
+// پوش را به همه دستگاه‌ها، یک موضوع، شناسه‌ها، موبایل‌ها، گروه دفترچه یا یک بخش‌بندی می‌فرستد.
 func (s *Push) Send(ctx context.Context, id string, p *PushSendParams) (any, error) {
 	return s.t.call(ctx, op{"POST", "/sdk-apps/{id}/send", nil, nil}, []string{id}, p, nil)
 }
@@ -1819,7 +1819,7 @@ func (s *Push) CancelMessage(ctx context.Context, id string, messageId string) (
 //
 // GET /sdk-apps/{id}/messages · scope broker.read
 //
-// تاریخچهٔ پوش‌ها با وضعیت و شمارنده‌ها.
+// تاریخچه پوش‌ها با وضعیت و شمارنده‌ها.
 func (s *Push) ListMessages(ctx context.Context, id string, p *PushListMessagesParams) (any, error) {
 	return s.t.call(ctx, op{"GET", "/sdk-apps/{id}/messages", []string{"page", "pageSize"}, nil}, []string{id}, p, nil)
 }
@@ -1828,7 +1828,7 @@ func (s *Push) ListMessages(ctx context.Context, id string, p *PushListMessagesP
 //
 // GET /sdk-apps/{id}/messages/{messageId}/stats · scope broker.read
 //
-// تحویل، باز شدن و کلیک و ریز هر نسخهٔ A/B.
+// تحویل، باز شدن و کلیک و ریز هر نسخه A/B.
 func (s *Push) MessageStats(ctx context.Context, id string, messageId string) (any, error) {
 	return s.t.call(ctx, op{"GET", "/sdk-apps/{id}/messages/{messageId}/stats", nil, nil}, []string{id, messageId}, nil, nil)
 }
@@ -1837,7 +1837,7 @@ func (s *Push) MessageStats(ctx context.Context, id string, messageId string) (a
 //
 // GET /sdk-apps/{id}/messages/export.csv · scope broker.read
 //
-// همهٔ پوش‌های اپ را به‌صورت فایل CSV می‌دهد.
+// همه پوش‌های اپ را به‌صورت فایل CSV می‌دهد.
 func (s *Push) MessagesCSV(ctx context.Context, id string) (any, error) {
 	return s.t.call(ctx, op{"GET", "/sdk-apps/{id}/messages/export.csv", nil, nil}, []string{id}, nil, nil)
 }
@@ -1846,7 +1846,7 @@ func (s *Push) MessagesCSV(ctx context.Context, id string) (any, error) {
 //
 // GET /sdk-apps/{id}/analytics · scope broker.read
 //
-// شمار دستگاه فعال، ارسال، تحویل و باز شدن در بازهٔ روزهای اخیر.
+// شمار دستگاه فعال، ارسال، تحویل و باز شدن در بازه روزهای اخیر.
 func (s *Push) Analytics(ctx context.Context, id string, p *PushAnalyticsParams) (any, error) {
 	return s.t.call(ctx, op{"GET", "/sdk-apps/{id}/analytics", []string{"days"}, nil}, []string{id}, p, nil)
 }
@@ -2248,7 +2248,7 @@ func (s *VoipSIP) Create(ctx context.Context, p *VoipSIPCreateParams) (any, erro
 //
 // PATCH /voip/sip-accounts/{id} · scope sms.send
 //
-// شمارهٔ داخلی حساب را عوض یا پاک (`null`) می‌کند.
+// شماره داخلی حساب را عوض یا پاک (`null`) می‌کند.
 func (s *VoipSIP) Update(ctx context.Context, id string, p *VoipSIPUpdateParams) (any, error) {
 	return s.t.call(ctx, op{"PATCH", "/voip/sip-accounts/{id}", nil, nil}, []string{id}, p, nil)
 }
@@ -2266,7 +2266,7 @@ func (s *VoipSIP) Config(ctx context.Context, id string) (any, error) {
 //
 // POST /voip/sip-accounts/{id}/credentials · scope sms.send
 //
-// اعتبارنامهٔ ورود حساب را نشان می‌دهد.
+// اعتبارنامه ورود حساب را نشان می‌دهد.
 func (s *VoipSIP) Credentials(ctx context.Context, id string) (any, error) {
 	return s.t.call(ctx, op{"POST", "/voip/sip-accounts/{id}/credentials", nil, nil}, []string{id}, nil, nil)
 }
@@ -2425,7 +2425,7 @@ func (s *VoipCampaign) Targets(ctx context.Context, id string, p *VoipCampaignTa
 //
 // GET /voip/campaigns/{id}/results · scope sms.read
 //
-// خلاصهٔ نتایج و توزیع پاسخ‌های نظرسنجی.
+// خلاصه نتایج و توزیع پاسخ‌های نظرسنجی.
 func (s *VoipCampaign) Results(ctx context.Context, id string) (any, error) {
 	return s.t.call(ctx, op{"GET", "/voip/campaigns/{id}/results", nil, nil}, []string{id}, nil, nil)
 }
@@ -2452,7 +2452,7 @@ func (s *VoipCampaign) Pause(ctx context.Context, id string) (any, error) {
 //
 // POST /voip/campaigns/{id}/cancel · scope sms.send
 //
-// کمپین را پایان می‌دهد و هزینهٔ باقی‌مانده را برمی‌گرداند.
+// کمپین را پایان می‌دهد و هزینه باقی‌مانده را برمی‌گرداند.
 func (s *VoipCampaign) Cancel(ctx context.Context, id string) (any, error) {
 	return s.t.call(ctx, op{"POST", "/voip/campaigns/{id}/cancel", nil, nil}, []string{id}, nil, nil)
 }
@@ -2475,7 +2475,7 @@ func (s *VoipCampaign) ListVoiceConfirm(ctx context.Context) (any, error) {
 	return s.t.call(ctx, op{"GET", "/voice-confirm", nil, nil}, nil, nil, nil)
 }
 
-// GetVoiceConfirm: نتیجهٔ تأیید تلفنی.
+// GetVoiceConfirm: نتیجه تأیید تلفنی.
 //
 // GET /voice-confirm/{id} · scope sms.read
 //
@@ -2488,7 +2488,7 @@ func (s *VoipCampaign) GetVoiceConfirm(ctx context.Context, id string) (any, err
 //
 // GET /voip/otp-voices · scope sms.read
 //
-// فهرست صداهای آمادهٔ OTP صوتی.
+// فهرست صداهای آماده OTP صوتی.
 func (s *VoipCampaign) OtpVoices(ctx context.Context) (any, error) {
 	return s.t.call(ctx, op{"GET", "/voip/otp-voices", nil, nil}, nil, nil, nil)
 }
@@ -2544,7 +2544,7 @@ func (s *VoipRecords) Delete(ctx context.Context, id string) (any, error) {
 // VoipReports groups the 7 voipReports calls.
 type VoipReports struct{ t *transport }
 
-// Summary: خلاصهٔ تماس‌ها.
+// Summary: خلاصه تماس‌ها.
 //
 // GET /voip/reports/summary · scope sms.read
 //
@@ -2598,11 +2598,11 @@ func (s *VoipReports) RemoveBlock(ctx context.Context, id string) (any, error) {
 	return s.t.call(ctx, op{"DELETE", "/voip/blocklist/{id}", nil, nil}, []string{id}, nil, nil)
 }
 
-// PricingMine: تعرفهٔ VoIP حساب من.
+// PricingMine: تعرفه VoIP حساب من.
 //
 // GET /voip/pricing · scope sms.read
 //
-// طرح، قیمت ماهانهٔ سرور و وضعیت پرداخت VoIP شما.
+// طرح، قیمت ماهانه سرور و وضعیت پرداخت VoIP شما.
 func (s *VoipReports) PricingMine(ctx context.Context) (any, error) {
 	return s.t.call(ctx, op{"GET", "/voip/pricing", nil, nil}, nil, nil, nil)
 }
@@ -2614,7 +2614,7 @@ type VoipFlow struct{ t *transport }
 //
 // GET /voip/flows · scope sms.read
 //
-// بوم ذخیره‌شدهٔ هر شماره و وضعیت انتشارش.
+// بوم ذخیره‌شده هر شماره و وضعیت انتشارش.
 func (s *VoipFlow) List(ctx context.Context) (any, error) {
 	return s.t.call(ctx, op{"GET", "/voip/flows", nil, nil}, nil, nil, nil)
 }
@@ -2628,7 +2628,7 @@ func (s *VoipFlow) Get(ctx context.Context, numberId string) (any, error) {
 	return s.t.call(ctx, op{"GET", "/voip/flows/{numberId}", nil, nil}, []string{numberId}, nil, nil)
 }
 
-// Save: ذخیرهٔ پیش‌نویس بوم.
+// Save: ذخیره پیش‌نویس بوم.
 //
 // PUT /voip/flows/{numberId} · scope sms.send
 //
@@ -2641,7 +2641,7 @@ func (s *VoipFlow) Save(ctx context.Context, numberId string, p *VoipFlowSavePar
 //
 // DELETE /voip/flows/{numberId} · scope sms.send
 //
-// بوم و نسخهٔ منتشرشده را حذف می‌کند.
+// بوم و نسخه منتشرشده را حذف می‌کند.
 func (s *VoipFlow) Delete(ctx context.Context, numberId string) (any, error) {
 	return s.t.call(ctx, op{"DELETE", "/voip/flows/{numberId}", nil, nil}, []string{numberId}, nil, nil)
 }
@@ -2650,7 +2650,7 @@ func (s *VoipFlow) Delete(ctx context.Context, numberId string) (any, error) {
 //
 // POST /voip/flows/{numberId}/publish · scope sms.send
 //
-// نمودار را به مسیر زندهٔ شماره کامپایل می‌کند.
+// نمودار را به مسیر زنده شماره کامپایل می‌کند.
 func (s *VoipFlow) Publish(ctx context.Context, numberId string, p *VoipFlowPublishParams) (any, error) {
 	return s.t.call(ctx, op{"POST", "/voip/flows/{numberId}/publish", nil, nil}, []string{numberId}, p, nil)
 }
@@ -2796,16 +2796,16 @@ func (s *VoipWorkspaces) List(ctx context.Context) (any, error) {
 	return s.t.call(ctx, op{"GET", "/voip/workspaces", nil, nil}, nil, nil, nil)
 }
 
-// Create: ساخت پروژهٔ VoIP.
+// Create: ساخت پروژه VoIP.
 //
 // POST /voip/workspaces · scope sms.send
 //
-// پروژهٔ تازه با یکی از چهار حالت می‌سازد.
+// پروژه تازه با یکی از چهار حالت می‌سازد.
 func (s *VoipWorkspaces) Create(ctx context.Context, p *VoipWorkspacesCreateParams) (any, error) {
 	return s.t.call(ctx, op{"POST", "/voip/workspaces", nil, nil}, nil, p, nil)
 }
 
-// Get: جزئیات پروژهٔ VoIP.
+// Get: جزئیات پروژه VoIP.
 //
 // GET /voip/workspaces/{id} · scope sms.read
 //
@@ -2814,7 +2814,7 @@ func (s *VoipWorkspaces) Get(ctx context.Context, id string) (any, error) {
 	return s.t.call(ctx, op{"GET", "/voip/workspaces/{id}", nil, nil}, []string{id}, nil, nil)
 }
 
-// Rename: تغییر نام پروژهٔ VoIP.
+// Rename: تغییر نام پروژه VoIP.
 //
 // PATCH /voip/workspaces/{id} · scope sms.send
 //
@@ -2823,7 +2823,7 @@ func (s *VoipWorkspaces) Rename(ctx context.Context, id string, p *VoipWorkspace
 	return s.t.call(ctx, op{"PATCH", "/voip/workspaces/{id}", nil, nil}, []string{id}, p, nil)
 }
 
-// Delete: حذف پروژهٔ VoIP.
+// Delete: حذف پروژه VoIP.
 //
 // DELETE /voip/workspaces/{id} · scope sms.send
 //
@@ -2850,7 +2850,7 @@ func (s *VoipWorkspaces) GetServer(ctx context.Context, id string) (any, error) 
 	return s.t.call(ctx, op{"GET", "/voip/workspaces/{id}/server", nil, nil}, []string{id}, nil, nil)
 }
 
-// PutServer: ذخیرهٔ تنظیم سرور.
+// PutServer: ذخیره تنظیم سرور.
 //
 // PUT /voip/workspaces/{id}/server · scope sms.send
 //
@@ -2859,11 +2859,11 @@ func (s *VoipWorkspaces) PutServer(ctx context.Context, id string, p *VoipWorksp
 	return s.t.call(ctx, op{"PUT", "/voip/workspaces/{id}/server", nil, nil}, []string{id}, p, nil)
 }
 
-// AttachNumber: اتصال شمارهٔ خریداری‌شده.
+// AttachNumber: اتصال شماره خریداری‌شده.
 //
 // POST /voip/workspaces/{id}/numbers · scope sms.send
 //
-// شمارهٔ خریداری‌شده را به پروژه وصل می‌کند.
+// شماره خریداری‌شده را به پروژه وصل می‌کند.
 func (s *VoipWorkspaces) AttachNumber(ctx context.Context, id string, p *VoipWorkspacesAttachNumberParams) (any, error) {
 	return s.t.call(ctx, op{"POST", "/voip/workspaces/{id}/numbers", nil, nil}, []string{id}, p, nil)
 }
@@ -2895,11 +2895,11 @@ func (s *VoipWorkspaces) CreateTrunk(ctx context.Context, id string, p *VoipWork
 	return s.t.call(ctx, op{"POST", "/voip/workspaces/{id}/trunks", nil, nil}, []string{id}, p, nil)
 }
 
-// TrunkPlatform: ساخت ترانک روی شمارهٔ ما.
+// TrunkPlatform: ساخت ترانک روی شماره ما.
 //
 // POST /voip/workspaces/{id}/trunks/platform · scope sms.send
 //
-// برای شمارهٔ خریداری‌شده، ترانک پلتفرم می‌سازد تا سانترال شما با آن تماس بگیرد.
+// برای شماره خریداری‌شده، ترانک پلتفرم می‌سازد تا سانترال شما با آن تماس بگیرد.
 func (s *VoipWorkspaces) TrunkPlatform(ctx context.Context, id string, p *VoipWorkspacesTrunkPlatformParams) (any, error) {
 	return s.t.call(ctx, op{"POST", "/voip/workspaces/{id}/trunks/platform", nil, nil}, []string{id}, p, nil)
 }

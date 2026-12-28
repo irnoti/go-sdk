@@ -26,9 +26,9 @@ type SMSSendParams struct {
 	Text string `json:"text"`
 	// زمان ارسال در آینده (حداقل ۱ دقیقه و حداکثر ۶۰ روز بعد). هزینه همان لحظه رزرو می‌شود و پیام در زمان مقرر ارسال می‌گردد؛ تا پیش از آن با `POST /sms/batches/{batchId}/cancel` قابل لغو است. فهرست: `GET /sms/scheduled`.
 	ScheduledAt *time.Time `json:"scheduledAt,omitempty"`
-	// ارسال تدریجی: در هر `intervalMinutes` دقیقه (۱ تا ۱۴۴۰)، `chunkSize` پیام (۱ تا ۱۰٬۰۰۰) آزاد می‌شود. هزینهٔ کل از ابتدا رزرو می‌شود؛ توقف/ادامه/لغو: `POST /sms/batches/{batchId}/pause|resume|cancel` (لغو، فقط باقی‌مانده را بازمی‌گرداند). با `scheduledAt` قابل ترکیب است.
+	// ارسال تدریجی: در هر `intervalMinutes` دقیقه (۱ تا ۱۴۴۰)، `chunkSize` پیام (۱ تا ۱۰٬۰۰۰) آزاد می‌شود. هزینه کل از ابتدا رزرو می‌شود؛ توقف/ادامه/لغو: `POST /sms/batches/{batchId}/pause|resume|cancel` (لغو، فقط باقی‌مانده را بازمی‌گرداند). با `scheduledAt` قابل ترکیب است.
 	Gradual *Gradual `json:"gradual,omitempty"`
-	// اگر پیام نهایتاً نرسید (پرووایدر رد کرد یا گزارش «تحویل نشد» آمد)، یک بار با ارسال تضمین‌شده (SOS) از خطوط SOS و با تعرفهٔ SOS دوباره فرستاده شود. پیش‌فرض false.
+	// اگر پیام نهایتاً نرسید (پرووایدر رد کرد یا گزارش «تحویل نشد» آمد)، یک بار با ارسال تضمین‌شده (SOS) از خطوط SOS و با تعرفه SOS دوباره فرستاده شود. پیش‌فرض false.
 	SosFallback *bool `json:"sosFallback,omitempty"`
 	// کلید یکتا (حداکثر ۱۰۰ نویسه). ارسال دوباره با همان کلید، پیام تکراری نمی‌سازد و نتیجه قبلی را برمی‌گرداند.
 	IdempotencyKey string `json:"idempotencyKey,omitempty"`
@@ -92,13 +92,13 @@ type PhonebookUpdateGroupParams struct {
 type PhonebookListGroupContactsParams struct {
 	// عبارت جست‌وجو.
 	Q string `json:"q,omitempty"`
-	// شمارهٔ صفحه.
+	// شماره صفحه.
 	Page *int `json:"page,omitempty"`
-	// اندازهٔ صفحه.
+	// اندازه صفحه.
 	PageSize *int `json:"pageSize,omitempty"`
 	// تعداد (حالت مکان‌نما).
 	Take *int `json:"take,omitempty"`
-	// شناسهٔ آخرین ردیف صفحهٔ قبل.
+	// شناسه آخرین ردیف صفحه قبل.
 	After string `json:"after,omitempty"`
 }
 
@@ -110,35 +110,35 @@ type PhonebookImportContactsParams struct {
 
 // PhonebookAddGroupMembersParams are the parameters of Phonebook.AddGroupMembers: افزودن مخاطب موجود به گروه
 type PhonebookAddGroupMembersParams struct {
-	// شناسهٔ مخاطبین.
+	// شناسه مخاطبین.
 	ContactIDs []string `json:"contactIds"`
 }
 
 // PhonebookRemoveGroupMembersParams are the parameters of Phonebook.RemoveGroupMembers: خروج چند مخاطب از گروه
 type PhonebookRemoveGroupMembersParams struct {
-	// شناسهٔ مخاطبین.
+	// شناسه مخاطبین.
 	ContactIDs []string `json:"contactIds"`
 }
 
-// PhonebookListContactsParams are the parameters of Phonebook.ListContacts: همهٔ مخاطبان
+// PhonebookListContactsParams are the parameters of Phonebook.ListContacts: همه مخاطبان
 type PhonebookListContactsParams struct {
 	// عبارت جست‌وجو.
 	Q string `json:"q,omitempty"`
 	// `1` یا `true` برای مخاطبان بدون گروه.
 	Groupless string `json:"groupless,omitempty"`
-	// شمارهٔ صفحه.
+	// شماره صفحه.
 	Page *int `json:"page,omitempty"`
-	// اندازهٔ صفحه.
+	// اندازه صفحه.
 	PageSize *int `json:"pageSize,omitempty"`
 	// تعداد (حالت مکان‌نما).
 	Take *int `json:"take,omitempty"`
-	// شناسهٔ آخرین ردیف.
+	// شناسه آخرین ردیف.
 	After string `json:"after,omitempty"`
 }
 
 // PhonebookCreateContactParams are the parameters of Phonebook.CreateContact: ساخت مخاطب
 type PhonebookCreateContactParams struct {
-	// شمارهٔ موبایل.
+	// شماره موبایل.
 	Mobile string `json:"mobile,omitempty"`
 	// ایمیل.
 	Email string `json:"email,omitempty"`
@@ -164,7 +164,7 @@ type PhonebookCreateContactParams struct {
 
 // PhonebookDeleteContactsParams are the parameters of Phonebook.DeleteContacts: حذف گروهی مخاطبان
 type PhonebookDeleteContactsParams struct {
-	// شناسهٔ مخاطبین.
+	// شناسه مخاطبین.
 	ContactIDs []string `json:"contactIds"`
 }
 
@@ -214,7 +214,7 @@ type BrokerRequestParams struct {
 
 // BrokerGetUpdatesParams are the parameters of Broker.GetUpdates: دریافت درخواست‌ها (Polling)
 type BrokerGetUpdatesParams struct {
-	// شناسهٔ اولین آپدیت موردنظر.
+	// شناسه اولین آپدیت موردنظر.
 	Offset *float64 `json:"offset,omitempty"`
 	// ۱ تا ۱۰۰ (پیش‌فرض ۱۰۰).
 	Limit *float64 `json:"limit,omitempty"`
@@ -238,21 +238,21 @@ type BrokerSetWebhookParams struct {
 
 // BrokerMoveParams are the parameters of Broker.Move: انتقال ربات به پروژه
 type BrokerMoveParams struct {
-	// شناسهٔ پروژهٔ مقصد.
+	// شناسه پروژه مقصد.
 	ProjectID string `json:"projectId"`
 }
 
 // WalletTransactionsParams are the parameters of Wallet.Transactions: تراکنش‌های کیف پول
 type WalletTransactionsParams struct {
-	// شمارهٔ صفحه.
+	// شماره صفحه.
 	Page *int `json:"page,omitempty"`
-	// اندازهٔ صفحه.
+	// اندازه صفحه.
 	PageSize *int `json:"pageSize,omitempty"`
 }
 
 // EmailSendParams are the parameters of Email.Send: ارسال ایمیل
 type EmailSendParams struct {
-	// نشانی فرستنده (صندوق شما یا دامنهٔ تأییدشده).
+	// نشانی فرستنده (صندوق شما یا دامنه تأییدشده).
 	From string `json:"from"`
 	// نام نمایشی فرستنده.
 	FromName string `json:"fromName,omitempty"`
@@ -292,7 +292,7 @@ type EmailListOutboundParams struct {
 	Source string `json:"source,omitempty"`
 	// جستجو در موضوع و فرستنده.
 	Q string `json:"q,omitempty"`
-	// شناسه برای صفحهٔ بعد.
+	// شناسه برای صفحه بعد.
 	Before string `json:"before,omitempty"`
 	// تا ۲۰۰ (پیش‌فرض ۵۰).
 	Limit *float64 `json:"limit,omitempty"`
@@ -324,13 +324,13 @@ type EmailOtpWaitParams struct {
 
 // EmailListMessagesParams are the parameters of Email.ListMessages: فهرست نامه‌های دریافتی
 type EmailListMessagesParams struct {
-	// یک صندوق (پیش‌فرض: همهٔ صندوق‌ها).
+	// یک صندوق (پیش‌فرض: همه صندوق‌ها).
 	MailboxID string `json:"mailboxId,omitempty"`
 	// پیش‌فرض `inbox`.
 	Folder string `json:"folder,omitempty"`
-	// دستهٔ صندوق ورودی.
+	// دسته صندوق ورودی.
 	Category string `json:"category,omitempty"`
-	// جستجو در همهٔ پوشه‌ها.
+	// جستجو در همه پوشه‌ها.
 	Q string `json:"q,omitempty"`
 	// فقط خوانده‌نشده.
 	Unread *bool `json:"unread,omitempty"`
@@ -338,7 +338,7 @@ type EmailListMessagesParams struct {
 	Starred *bool `json:"starred,omitempty"`
 	// فقط با پیوست.
 	HasAttachment *bool `json:"hasAttachment,omitempty"`
-	// صفحهٔ بعد.
+	// صفحه بعد.
 	Before string `json:"before,omitempty"`
 	// تا ۱۰۰.
 	Limit *float64 `json:"limit,omitempty"`
@@ -372,7 +372,7 @@ type EmailAddDomainParams struct {
 
 // EmailCreateMailboxParams are the parameters of Email.CreateMailbox: ساخت صندوق سازمانی
 type EmailCreateMailboxParams struct {
-	// شناسهٔ دامنه.
+	// شناسه دامنه.
 	DomainID string `json:"domainId"`
 	// بخش قبل از @.
 	Local string `json:"local"`
@@ -444,9 +444,9 @@ type EmailCheckParams struct {
 	ListUnsubscribe *bool `json:"listUnsubscribe,omitempty"`
 }
 
-// EmailSaveDraftParams are the parameters of Email.SaveDraft: ذخیرهٔ پیش‌نویس
+// EmailSaveDraftParams are the parameters of Email.SaveDraft: ذخیره پیش‌نویس
 type EmailSaveDraftParams struct {
-	// شناسهٔ پیش‌نویس برای ویرایش.
+	// شناسه پیش‌نویس برای ویرایش.
 	ID string `json:"id,omitempty"`
 	// صندوق مبدا.
 	MailboxID string `json:"mailboxId"`
@@ -486,9 +486,9 @@ type EmailUpdateMailboxParams struct {
 	Signature any `json:"signature,omitempty"`
 	// `{enabled, subject, body, until?}`.
 	AutoReply any `json:"autoReply,omitempty"`
-	// شناسهٔ همکاری که صندوق به او تخصیص می‌یابد.
+	// شناسه همکاری که صندوق به او تخصیص می‌یابد.
 	AssigneeUserID any `json:"assigneeUserId,omitempty"`
-	// سهمیهٔ فضا (۵۰ تا ۱٬۰۰۰٬۰۰۰ مگابایت).
+	// سهمیه فضا (۵۰ تا ۱٬۰۰۰٬۰۰۰ مگابایت).
 	QuotaMb *float64 `json:"quotaMb,omitempty"`
 	// دسترسی به وب‌میل.
 	PortalEnabled *bool `json:"portalEnabled,omitempty"`
@@ -544,7 +544,7 @@ type EmailAddContactParams struct {
 	Note string `json:"note,omitempty"`
 	// گروه‌ها (حداکثر ۱۰).
 	Groups []string `json:"groups,omitempty"`
-	// مسدود؛ نامهٔ این فرستنده به هرزنامه می‌رود.
+	// مسدود؛ نامه این فرستنده به هرزنامه می‌رود.
 	IsBlocked *bool `json:"isBlocked,omitempty"`
 }
 
@@ -562,7 +562,7 @@ type EmailUpdateContactParams struct {
 	Note string `json:"note,omitempty"`
 	// گروه‌ها (حداکثر ۱۰).
 	Groups []string `json:"groups,omitempty"`
-	// مسدود؛ نامهٔ این فرستنده به هرزنامه می‌رود.
+	// مسدود؛ نامه این فرستنده به هرزنامه می‌رود.
 	IsBlocked *bool `json:"isBlocked,omitempty"`
 }
 
@@ -600,7 +600,7 @@ type EmailAddRuleParams struct {
 	Name string `json:"name"`
 	// فقط یک صندوق؛ null یعنی همه.
 	MailboxID any `json:"mailboxId,omitempty"`
-	// true یعنی همهٔ شرط‌ها (و)، false یعنی هرکدام (یا). پیش‌فرض true.
+	// true یعنی همه شرط‌ها (و)، false یعنی هرکدام (یا). پیش‌فرض true.
 	MatchAll *bool `json:"matchAll,omitempty"`
 	// `{field, op, value?}`؛ field: from، to، subject، body، hasAttachment، category؛ op: contains، equals، startsWith، endsWith، not_contains، is_true (حداکثر ۱۰).
 	Conditions []map[string]any `json:"conditions"`
@@ -618,7 +618,7 @@ type EmailUpdateRuleParams struct {
 	Name string `json:"name,omitempty"`
 	// فقط یک صندوق؛ null یعنی همه.
 	MailboxID any `json:"mailboxId,omitempty"`
-	// true یعنی همهٔ شرط‌ها (و)، false یعنی هرکدام (یا). پیش‌فرض true.
+	// true یعنی همه شرط‌ها (و)، false یعنی هرکدام (یا). پیش‌فرض true.
 	MatchAll *bool `json:"matchAll,omitempty"`
 	// `{field, op, value?}`؛ field: from، to، subject، body، hasAttachment، category؛ op: contains، equals، startsWith، endsWith، not_contains، is_true (حداکثر ۱۰).
 	Conditions []map[string]any `json:"conditions,omitempty"`
@@ -640,7 +640,7 @@ type EmailRemoveSuppressionParams struct {
 type EmailAddOtpRelayParams struct {
 	// کانال مقصد.
 	Channel string `json:"channel"`
-	// شمارهٔ موبایل یا شناسهٔ گفتگو.
+	// شماره موبایل یا شناسه گفتگو.
 	Target string `json:"target"`
 	// فقط این صندوق.
 	Mailbox string `json:"mailbox,omitempty"`
@@ -666,11 +666,11 @@ type EmailToggleOtpRelayParams struct {
 type TTSGetSayParams struct {
 	// متن فارسی؛ حداکثر ۱۵۰۰ حرف (تنظیم سامانه؛ در آزمایش رایگان کوتاه‌تر).
 	Text string `json:"text"`
-	// شناسهٔ صدا مثل char_teacher_lady؛ فهرست در GET /public/tts/info. پیش‌فرض: صدای پیش‌فرض سامانه.
+	// شناسه صدا مثل char_teacher_lady؛ فهرست در GET /public/tts/info. پیش‌فرض: صدای پیش‌فرض سامانه.
 	Voice string `json:"voice,omitempty"`
 	// wav8k (پیش‌فرض)، wav16k، sln، ulaw یا alaw.
 	Format string `json:"format,omitempty"`
-	// کلید API با دامنهٔ tts.say (به‌جای هدر Authorization، برای سانترال‌ها).
+	// کلید API با دامنه tts.say (به‌جای هدر Authorization، برای سانترال‌ها).
 	Key string `json:"key,omitempty"`
 }
 
@@ -678,7 +678,7 @@ type TTSGetSayParams struct {
 type TTSSayPostParams struct {
 	// متن فارسی.
 	Text string `json:"text"`
-	// شناسهٔ صدا.
+	// شناسه صدا.
 	Voice string `json:"voice,omitempty"`
 	// wav8k، wav16k، sln، ulaw یا alaw.
 	Format string `json:"format,omitempty"`
@@ -686,17 +686,17 @@ type TTSSayPostParams struct {
 
 // AIChatParams are the parameters of AI.Chat: گفتگو با مدل (Chat Completions)
 type AIChatParams struct {
-	// کد مدل از `GET /ai/models` (حداکثر ۶۰ نویسه).
-	Model string `json:"model"`
+	// کد مدل از `GET /ai/models` (حداکثر ۶۰ نویسه). اگر نفرستید، مدل پیش‌فرض پلتفرم استفاده می‌شود و نام آن در `model` پاسخ می‌آید.
+	Model string `json:"model,omitempty"`
 	// پیام‌ها؛ `role` یکی از `system`، `user`، `assistant`.
 	Messages []ChatMessage `json:"messages"`
 	// سقف توکن خروجی (۱ تا ۲۰۰٬۰۰۰).
 	MaxTokens *int `json:"max_tokens,omitempty"`
 	// خلاقیت، ۰ تا ۲.
 	Temperature *float64 `json:"temperature,omitempty"`
-	// نمونه‌گیری هستهٔ احتمال، بیشتر از ۰ و حداکثر ۱.
+	// نمونه‌گیری هسته احتمال، بیشتر از ۰ و حداکثر ۱.
 	TopP *float64 `json:"top_p,omitempty"`
-	// تا ۴ رشتهٔ توقف.
+	// تا ۴ رشته توقف.
 	Stop any `json:"stop,omitempty"`
 	// پاسخ جریانی SSE.
 	Stream *bool `json:"stream,omitempty"`
@@ -706,7 +706,7 @@ type AIChatParams struct {
 type AIImagesParams struct {
 	// توضیح تصویر (حداکثر ۴۰۰۰ نویسه).
 	Prompt string `json:"prompt"`
-	// کد مدل (فقط اگر گروه شما اجازهٔ انتخاب دارد).
+	// کد مدل (فقط اگر گروه شما اجازه انتخاب دارد).
 	Model string `json:"model,omitempty"`
 	// تعداد تصویر (۱ تا ۴، پیش‌فرض ۱).
 	N *int `json:"n,omitempty"`
@@ -748,11 +748,11 @@ type AITranscriptionsParams struct {
 
 // AIDecisionsParams are the parameters of AI.Decisions: تصمیم‌گیری (پرسش نوع‌دار)
 type AIDecisionsParams struct {
-	// موضوعی که دربارهٔ آن پرسیده می‌شود.
+	// موضوعی که درباره آن پرسیده می‌شود.
 	State any `json:"state"`
 	// شناسه (حروف انگلیسی/عدد، حداکثر ۴۰ نویسه) ← پرسش؛ هر پرسش: `type`، `instructions` و `criteria`.
 	Questions map[string]any `json:"questions"`
-	// کد مدل (فقط اگر گروه شما اجازهٔ انتخاب دارد).
+	// کد مدل (فقط اگر گروه شما اجازه انتخاب دارد).
 	Model string `json:"model,omitempty"`
 }
 
@@ -762,9 +762,9 @@ type AIRerankParams struct {
 	Query string `json:"query"`
 	// اسناد (۱ تا ۱۰۰ مورد).
 	Documents []string `json:"documents"`
-	// فقط n نتیجهٔ برتر؛ پیش‌فرض همه.
+	// فقط n نتیجه برتر؛ پیش‌فرض همه.
 	TopN *int `json:"top_n,omitempty"`
-	// کد مدل (فقط اگر گروه شما اجازهٔ انتخاب دارد).
+	// کد مدل (فقط اگر گروه شما اجازه انتخاب دارد).
 	Model string `json:"model,omitempty"`
 }
 
@@ -774,7 +774,7 @@ type AIAudioParams struct {
 	Prompt string `json:"prompt"`
 	// طول تقریبی به ثانیه (۱ تا ۳۰۰، پیش‌فرض ۱۰).
 	DurationSec *int `json:"durationSec,omitempty"`
-	// کد مدل (فقط اگر گروه شما اجازهٔ انتخاب دارد).
+	// کد مدل (فقط اگر گروه شما اجازه انتخاب دارد).
 	Model string `json:"model,omitempty"`
 }
 
@@ -788,13 +788,13 @@ type VideoCreateParams struct {
 	Model string `json:"model,omitempty"`
 	// چیزهایی که نباید در ویدئو باشد (حداکثر ۱۰۰۰ نویسه).
 	NegativePrompt string `json:"negativePrompt,omitempty"`
-	// شناسهٔ تصویر آپلودشده برای ساخت ویدئو از روی تصویر.
+	// شناسه تصویر آپلودشده برای ساخت ویدئو از روی تصویر.
 	ImageMediaID string `json:"imageMediaId,omitempty"`
 	// نسبت تصویر؛ پیش‌فرض `16:9`.
 	Aspect string `json:"aspect,omitempty"`
 	// کیفیت؛ پیش‌فرض `720p`.
 	Resolution string `json:"resolution,omitempty"`
-	// بذر تصادفی برای نتیجهٔ تکرارپذیر.
+	// بذر تصادفی برای نتیجه تکرارپذیر.
 	Seed *int `json:"seed,omitempty"`
 	// کلید یکتا (حداکثر ۱۰۰ نویسه) برای جلوگیری از ثبت دوباره.
 	IdempotencyKey string `json:"idempotencyKey,omitempty"`
@@ -802,9 +802,9 @@ type VideoCreateParams struct {
 
 // VideoListParams are the parameters of Video.List: فهرست ویدئوها
 type VideoListParams struct {
-	// شمارهٔ صفحه، پیش‌فرض ۱.
+	// شماره صفحه، پیش‌فرض ۱.
 	Page *int `json:"page,omitempty"`
-	// اندازهٔ صفحه، پیش‌فرض ۲۰.
+	// اندازه صفحه، پیش‌فرض ۲۰.
 	PageSize *int `json:"pageSize,omitempty"`
 }
 
@@ -814,11 +814,11 @@ type VerifyCreateParams struct {
 	To string `json:"to,omitempty"`
 	// مقصد از طریق بات پیام‌رسان.
 	Bot any `json:"bot,omitempty"`
-	// شناسهٔ خط ارسال، یا `sandbox`.
+	// شناسه خط ارسال، یا `sandbox`.
 	LineID any `json:"lineId,omitempty"`
 	// ارسال به‌صورت پوش با بازگشت به پیامک؛ نیازمند `to`.
 	Push any `json:"push,omitempty"`
-	// شیوهٔ تأیید.
+	// شیوه تأیید.
 	Mode string `json:"mode,omitempty"`
 	// طول کد، ۴ تا ۸.
 	Length *int `json:"length,omitempty"`
@@ -830,7 +830,7 @@ type VerifyCreateParams struct {
 	RedirectURL string `json:"redirectUrl,omitempty"`
 	// آدرس وب‌هوک نتیجه.
 	CallbackURL string `json:"callbackUrl,omitempty"`
-	// شناسهٔ دلخواه شما (حداکثر ۱۰۰ نویسه).
+	// شناسه دلخواه شما (حداکثر ۱۰۰ نویسه).
 	ClientRef string `json:"clientRef,omitempty"`
 	// نام برند در صفحه و پیام.
 	BrandName string `json:"brandName,omitempty"`
@@ -872,11 +872,11 @@ type ServicesCreateParams struct {
 
 // VoipCallParams are the parameters of Voip.Call: برقراری تماس (Click-to-Call)
 type VoipCallParams struct {
-	// شمارهٔ اول (۱۰ تا ۱۵ رقم).
+	// شماره اول (۱۰ تا ۱۵ رقم).
 	From string `json:"from"`
-	// شمارهٔ مقصد.
+	// شماره مقصد.
 	To string `json:"to"`
-	// شمارهٔ نمایشی از خطوط خودتان.
+	// شماره نمایشی از خطوط خودتان.
 	CallerID string `json:"callerId,omitempty"`
 	// پروژه.
 	ProjectID string `json:"projectId,omitempty"`
@@ -886,7 +886,7 @@ type VoipCallParams struct {
 	RecordConsent *bool `json:"recordConsent,omitempty"`
 }
 
-// VoipCallsParams are the parameters of Voip.Calls: تاریخچهٔ تماس‌ها
+// VoipCallsParams are the parameters of Voip.Calls: تاریخچه تماس‌ها
 type VoipCallsParams struct {
 	// فقط یک پروژه.
 	ProjectID string `json:"projectId,omitempty"`
@@ -894,15 +894,15 @@ type VoipCallsParams struct {
 
 // LinkTrackerSendParams are the parameters of LinkTracker.Send: ارسال با لینک کوتاه ردیابی‌شده
 type LinkTrackerSendParams struct {
-	// شناسهٔ خط فرستنده.
+	// شناسه خط فرستنده.
 	LineID any `json:"lineId,omitempty"`
 	// متن پیام (حداکثر ۹۰۰ نویسه) با `{link}`.
 	Text string `json:"text"`
 	// نشانی مقصد (http/https، حداکثر ۵۰۰ نویسه).
 	URL string `json:"url"`
-	// تا ۲ نسخهٔ دیگرِ متن برای آزمون A/B.
+	// تا ۲ نسخه دیگرِ متن برای آزمون A/B.
 	Variants []string `json:"variants,omitempty"`
-	// درصد مخاطبانِ نگه‌داشته برای ارسال برندهٔ آزمون (۱۰ تا ۷۰).
+	// درصد مخاطبانِ نگه‌داشته برای ارسال برنده آزمون (۱۰ تا ۷۰).
 	HoldoutPercent *int `json:"holdoutPercent,omitempty"`
 	// پس از چند دقیقه برنده تعیین شود (۱۵ تا ۱۰٬۰۸۰).
 	DecideAfterMinutes *int `json:"decideAfterMinutes,omitempty"`
@@ -912,13 +912,13 @@ type LinkTrackerSendParams struct {
 	GroupIDs []string `json:"groupIds,omitempty"`
 }
 
-// NumberBanksQuoteParams are the parameters of NumberBanks.Quote: برآورد هزینهٔ ارسال از بانک
+// NumberBanksQuoteParams are the parameters of NumberBanks.Quote: برآورد هزینه ارسال از بانک
 type NumberBanksQuoteParams struct {
-	// شناسهٔ بانک.
+	// شناسه بانک.
 	BankID string `json:"bankId"`
-	// تعداد شمارهٔ هدف.
+	// تعداد شماره هدف.
 	Count int `json:"count"`
-	// `{ operator?: mci|irancell|rightel|other, province?, city?, tag? }`؛ همهٔ شروط با هم اعمال می‌شود.
+	// `{ operator?: mci|irancell|rightel|other, province?, city?, tag? }`؛ همه شروط با هم اعمال می‌شود.
 	Filters map[string]any `json:"filters,omitempty"`
 	// خط فرستنده.
 	LineID any `json:"lineId,omitempty"`
@@ -928,23 +928,23 @@ type NumberBanksQuoteParams struct {
 
 // NumberBanksSendParams are the parameters of NumberBanks.Send: ارسال به شماره‌های بانک
 type NumberBanksSendParams struct {
-	// شناسهٔ بانک.
+	// شناسه بانک.
 	BankID string `json:"bankId"`
-	// تعداد شمارهٔ هدف.
+	// تعداد شماره هدف.
 	Count int `json:"count"`
-	// `{ operator?: mci|irancell|rightel|other, province?, city?, tag? }`؛ همهٔ شروط با هم اعمال می‌شود.
+	// `{ operator?: mci|irancell|rightel|other, province?, city?, tag? }`؛ همه شروط با هم اعمال می‌شود.
 	Filters map[string]any `json:"filters,omitempty"`
 	// خط فرستنده.
 	LineID any `json:"lineId,omitempty"`
 	// متن پیام.
 	Text string `json:"text"`
-	// کلید یکتا (حداکثر ۱۰۰ نویسه). ارسال دوباره با همان کلید، کار تکراری نمی‌سازد و نتیجهٔ قبلی را برمی‌گرداند.
+	// کلید یکتا (حداکثر ۱۰۰ نویسه). ارسال دوباره با همان کلید، کار تکراری نمی‌سازد و نتیجه قبلی را برمی‌گرداند.
 	IdempotencyKey string `json:"idempotencyKey,omitempty"`
 }
 
 // ProjectSMSSendParams are the parameters of ProjectSMS.Send: ارسال پیامک پروژه
 type ProjectSMSSendParams struct {
-	// شناسهٔ پروژه. کلید پروژه به یک پروژه بسته است و نیازی به این فیلد ندارد؛ کلید شخصی و توکن پنل باید آن را بدهند.
+	// شناسه پروژه. کلید پروژه به یک پروژه بسته است و نیازی به این فیلد ندارد؛ کلید شخصی و توکن پنل باید آن را بدهند.
 	ProjectID string `json:"projectId,omitempty"`
 	// خط فرستنده؛ اگر نیاید، خط پیش‌فرض پروژه.
 	LineID any `json:"lineId,omitempty"`
@@ -952,27 +952,27 @@ type ProjectSMSSendParams struct {
 	To []string `json:"to"`
 	// متن پیام.
 	Text string `json:"text"`
-	// کلید یکتا (حداکثر ۱۰۰ نویسه). ارسال دوباره با همان کلید، کار تکراری نمی‌سازد و نتیجهٔ قبلی را برمی‌گرداند.
+	// کلید یکتا (حداکثر ۱۰۰ نویسه). ارسال دوباره با همان کلید، کار تکراری نمی‌سازد و نتیجه قبلی را برمی‌گرداند.
 	IdempotencyKey string `json:"idempotencyKey,omitempty"`
 }
 
 // ProjectSMSPatternParams are the parameters of ProjectSMS.Pattern: ارسال پترن پروژه
 type ProjectSMSPatternParams struct {
-	// شناسهٔ پروژه. کلید پروژه به یک پروژه بسته است و نیازی به این فیلد ندارد؛ کلید شخصی و توکن پنل باید آن را بدهند.
+	// شناسه پروژه. کلید پروژه به یک پروژه بسته است و نیازی به این فیلد ندارد؛ کلید شخصی و توکن پنل باید آن را بدهند.
 	ProjectID string `json:"projectId,omitempty"`
 	// کد پترن.
 	Code string `json:"code"`
-	// شمارهٔ گیرنده.
+	// شماره گیرنده.
 	To string `json:"to"`
 	// مقدار متغیرهای قالب، مثلاً `{ "code": "123456" }`.
 	Params map[string]any `json:"params,omitempty"`
-	// کلید یکتا (حداکثر ۱۰۰ نویسه). ارسال دوباره با همان کلید، کار تکراری نمی‌سازد و نتیجهٔ قبلی را برمی‌گرداند.
+	// کلید یکتا (حداکثر ۱۰۰ نویسه). ارسال دوباره با همان کلید، کار تکراری نمی‌سازد و نتیجه قبلی را برمی‌گرداند.
 	IdempotencyKey string `json:"idempotencyKey,omitempty"`
 }
 
-// ProjectSMSQuoteParams are the parameters of ProjectSMS.Quote: برآورد هزینهٔ پیامک پروژه
+// ProjectSMSQuoteParams are the parameters of ProjectSMS.Quote: برآورد هزینه پیامک پروژه
 type ProjectSMSQuoteParams struct {
-	// شناسهٔ پروژه. کلید پروژه به یک پروژه بسته است و نیازی به این فیلد ندارد؛ کلید شخصی و توکن پنل باید آن را بدهند.
+	// شناسه پروژه. کلید پروژه به یک پروژه بسته است و نیازی به این فیلد ندارد؛ کلید شخصی و توکن پنل باید آن را بدهند.
 	ProjectID string `json:"projectId,omitempty"`
 	// خط فرستنده.
 	LineID any `json:"lineId,omitempty"`
@@ -984,17 +984,17 @@ type ProjectSMSQuoteParams struct {
 
 // ProjectSMSMessagesParams are the parameters of ProjectSMS.Messages: پیام‌های پروژه
 type ProjectSMSMessagesParams struct {
-	// شناسهٔ پروژه. کلید پروژه به یک پروژه بسته است و نیازی به این فیلد ندارد؛ کلید شخصی و توکن پنل باید آن را بدهند.
+	// شناسه پروژه. کلید پروژه به یک پروژه بسته است و نیازی به این فیلد ندارد؛ کلید شخصی و توکن پنل باید آن را بدهند.
 	ProjectID string `json:"projectId,omitempty"`
 	// تعداد (۱ تا ۲۰۰).
 	Take *int `json:"take,omitempty"`
-	// فقط پیام‌های با شناسهٔ کوچک‌تر.
+	// فقط پیام‌های با شناسه کوچک‌تر.
 	Before string `json:"before,omitempty"`
 }
 
-// ProjectSMSUsageParams are the parameters of ProjectSMS.Usage: مصرف بستهٔ پروژه
+// ProjectSMSUsageParams are the parameters of ProjectSMS.Usage: مصرف بسته پروژه
 type ProjectSMSUsageParams struct {
-	// شناسهٔ پروژه. کلید پروژه به یک پروژه بسته است و نیازی به این فیلد ندارد؛ کلید شخصی و توکن پنل باید آن را بدهند.
+	// شناسه پروژه. کلید پروژه به یک پروژه بسته است و نیازی به این فیلد ندارد؛ کلید شخصی و توکن پنل باید آن را بدهند.
 	ProjectID string `json:"projectId,omitempty"`
 }
 
@@ -1040,23 +1040,23 @@ type BotsShopOrdersParams struct {
 
 // BotsSendParams are the parameters of Bots.Send: ارسال پیام از ربات
 type BotsSendParams struct {
-	// مخاطب؛ دقیقاً یکی از `chatId`، `ref` (برچسب لینک عضویت)، `phone` (شمارهٔ ثبت‌شده در ربات) یا `all: true` (همهٔ مشترکین).
+	// مخاطب؛ دقیقاً یکی از `chatId`، `ref` (برچسب لینک عضویت)، `phone` (شماره ثبت‌شده در ربات) یا `all: true` (همه مشترکین).
 	To map[string]any `json:"to"`
 	// `{ text?, parseMode?: HTML|Markdown, buttons?, media?: {type, url}, silent? }`؛ متن یا رسانه الزامی است (متن ≤۴۰۰۰ نویسه، کپشن ≤۱۰۰۰). دکمه‌ها آرایه‌ای از ردیف‌ها (هر ردیف ۱ تا ۴ دکمه با `url` یا `callback`)، و نشانی رسانه باید https باشد.
 	Message map[string]any `json:"message"`
-	// کلید یکتا (حداکثر ۱۰۰ نویسه). ارسال دوباره با همان کلید، کار تکراری نمی‌سازد و نتیجهٔ قبلی را برمی‌گرداند.
+	// کلید یکتا (حداکثر ۱۰۰ نویسه). ارسال دوباره با همان کلید، کار تکراری نمی‌سازد و نتیجه قبلی را برمی‌گرداند.
 	IdempotencyKey string `json:"idempotencyKey,omitempty"`
 }
 
 // BotsOtpParams are the parameters of Bots.Otp: ارسال کد تأیید از ربات
 type BotsOtpParams struct {
-	// مخاطب؛ دقیقاً یکی از `chatId`، `ref` (برچسب لینک عضویت)، `phone` (شمارهٔ ثبت‌شده در ربات) یا `all: true` (همهٔ مشترکین).
+	// مخاطب؛ دقیقاً یکی از `chatId`، `ref` (برچسب لینک عضویت)، `phone` (شماره ثبت‌شده در ربات) یا `all: true` (همه مشترکین).
 	To map[string]any `json:"to"`
 	// تعداد ارقام (۴ تا ۸).
 	Length *int `json:"length,omitempty"`
 	// متن پیام شامل `{code}`.
 	Template string `json:"template,omitempty"`
-	// کلید یکتا (حداکثر ۱۰۰ نویسه). ارسال دوباره با همان کلید، کار تکراری نمی‌سازد و نتیجهٔ قبلی را برمی‌گرداند.
+	// کلید یکتا (حداکثر ۱۰۰ نویسه). ارسال دوباره با همان کلید، کار تکراری نمی‌سازد و نتیجه قبلی را برمی‌گرداند.
 	IdempotencyKey string `json:"idempotencyKey,omitempty"`
 }
 
@@ -1072,13 +1072,13 @@ type PushCreateAppParams struct {
 	Name string `json:"name"`
 	// فایل حساب سرویس Firebase.
 	ServiceAccount any `json:"serviceAccount"`
-	// پروژهٔ سازمانی.
+	// پروژه سازمانی.
 	ProjectID string `json:"projectId,omitempty"`
 	// توضیح (≤۲۵۵).
 	Description string `json:"description,omitempty"`
 	// نشانی لوگو (http/https).
 	Logo string `json:"logo,omitempty"`
-	// زیرمجموعهٔ `android`، `ios`، `web`.
+	// زیرمجموعه `android`، `ios`، `web`.
 	Platforms []string `json:"platforms,omitempty"`
 }
 
@@ -1094,7 +1094,7 @@ type PushUpdateAppParams struct {
 	Platforms []string `json:"platforms,omitempty"`
 }
 
-// PushAppCredentialParams are the parameters of Push.AppCredential: جایگزینی اعتبارنامهٔ Firebase
+// PushAppCredentialParams are the parameters of Push.AppCredential: جایگزینی اعتبارنامه Firebase
 type PushAppCredentialParams struct {
 	// فایل حساب سرویس.
 	ServiceAccount any `json:"serviceAccount"`
@@ -1102,7 +1102,7 @@ type PushAppCredentialParams struct {
 
 // PushMoveAppParams are the parameters of Push.MoveApp: انتقال اپ به پروژه
 type PushMoveAppParams struct {
-	// پروژهٔ مقصد.
+	// پروژه مقصد.
 	ProjectID string `json:"projectId"`
 }
 
@@ -1112,7 +1112,7 @@ type PushListDevicesParams struct {
 	Page *int `json:"page,omitempty"`
 	// اندازه (۱ تا ۱۰۰، پیش‌فرض ۲۵).
 	PageSize *int `json:"pageSize,omitempty"`
-	// شناسهٔ کاربر در سامانهٔ شما.
+	// شناسه کاربر در سامانه شما.
 	ExternalID string `json:"externalId,omitempty"`
 	// وضعیت دستگاه.
 	Status string `json:"status,omitempty"`
@@ -1130,7 +1130,7 @@ type PushContactLookupParams struct {
 
 // PushDeviceLinkParams are the parameters of Push.DeviceLink: اتصال دستگاه به مخاطب
 type PushDeviceLinkParams struct {
-	// شناسهٔ مخاطب موجود.
+	// شناسه مخاطب موجود.
 	ContactID string `json:"contactId,omitempty"`
 	// مشخصات مخاطب جدید/به‌روزشده.
 	Contact map[string]any `json:"contact,omitempty"`
@@ -1146,7 +1146,7 @@ type PushSendParams struct {
 	SendAt *time.Time `json:"sendAt,omitempty"`
 	// `{ time: "HH:MM" }` ارسال با ساعت محلی هر دستگاه؛ همراه `sendAt` نمی‌آید.
 	SendLocal map[string]any `json:"sendLocal,omitempty"`
-	// `{ from, to }` (HH:MM) بازهٔ سکوت؛ ممکن است از نیمه‌شب بگذرد.
+	// `{ from, to }` (HH:MM) بازه سکوت؛ ممکن است از نیمه‌شب بگذرد.
 	QuietHours map[string]any `json:"quietHours,omitempty"`
 	// تا ۳ نسخه: `{ message, percent }`؛ جمع درصدها ≤۹۹.
 	Variants []map[string]any `json:"variants,omitempty"`
@@ -1176,11 +1176,11 @@ type PushInsightsParams struct {
 
 // PushSetApnsParams are the parameters of Push.SetApns: تنظیم APNs مستقیم
 type PushSetApnsParams struct {
-	// شناسهٔ کلید (۱۰ نویسهٔ بزرگ/رقم).
+	// شناسه کلید (۱۰ نویسه بزرگ/رقم).
 	KeyID string `json:"keyId"`
-	// شناسهٔ تیم (۱۰ نویسه).
+	// شناسه تیم (۱۰ نویسه).
 	TeamID string `json:"teamId"`
-	// شناسهٔ بسته.
+	// شناسه بسته.
 	BundleID string `json:"bundleId"`
 	// محتوای فایل `.p8`.
 	Key string `json:"key"`
@@ -1206,7 +1206,7 @@ type PushCreateAutomationParams struct {
 	CancelOnEvent string `json:"cancelOnEvent,omitempty"`
 	// تأخیر تا ارسال.
 	DelaySeconds *int `json:"delaySeconds,omitempty"`
-	// حداقل فاصلهٔ دو ارسال برای یک دستگاه (ساعت، حداکثر ۲۱۶۰).
+	// حداقل فاصله دو ارسال برای یک دستگاه (ساعت، حداکثر ۲۱۶۰).
 	CapHours *int `json:"capHours,omitempty"`
 	// محتوای پوش.
 	Message map[string]any `json:"message"`
@@ -1266,7 +1266,7 @@ type PushCreateFeedParams struct {
 	Name string `json:"name"`
 	// نشانی فید (۸ تا ۵۰۰ نویسه).
 	URL string `json:"url"`
-	// بازهٔ بررسی (۱۵ تا ۱۴۴۰، پیش‌فرض ۶۰).
+	// بازه بررسی (۱۵ تا ۱۴۴۰، پیش‌فرض ۶۰).
 	IntervalMinutes *int `json:"intervalMinutes,omitempty"`
 	// سقف مطلب در هر بررسی (۱ تا ۵، پیش‌فرض ۳).
 	MaxPerRun *int `json:"maxPerRun,omitempty"`
@@ -1276,7 +1276,7 @@ type PushCreateFeedParams struct {
 
 // PushUpdateFeedParams are the parameters of Push.UpdateFeed: ویرایش فید
 type PushUpdateFeedParams struct {
-	// بازهٔ بررسی.
+	// بازه بررسی.
 	IntervalMinutes *int `json:"intervalMinutes,omitempty"`
 	// `active` یا `paused`.
 	Status string `json:"status,omitempty"`
@@ -1368,7 +1368,7 @@ type VoipRoutingUpdateTimeConditionParams struct {
 
 // VoipRoutingCreateExtensionParams are the parameters of VoipRouting.CreateExtension: ساخت داخلی
 type VoipRoutingCreateExtensionParams struct {
-	// شمارهٔ داخلی (۲ تا ۸ رقم).
+	// شماره داخلی (۲ تا ۸ رقم).
 	Number string `json:"number"`
 	// نام (≤۸۰).
 	Name string `json:"name"`
@@ -1382,7 +1382,7 @@ type VoipRoutingCreateExtensionParams struct {
 
 // VoipRoutingUpdateExtensionParams are the parameters of VoipRouting.UpdateExtension: ویرایش داخلی
 type VoipRoutingUpdateExtensionParams struct {
-	// شمارهٔ داخلی (۲ تا ۸ رقم).
+	// شماره داخلی (۲ تا ۸ رقم).
 	Number string `json:"number"`
 	// نام (≤۸۰).
 	Name string `json:"name"`
@@ -1432,7 +1432,7 @@ type VoipLiveTransferParams struct {
 
 // VoipLiveSpyParams are the parameters of VoipLive.Spy: شنود سرپرست
 type VoipLiveSpyParams struct {
-	// شمارهٔ سرپرست.
+	// شماره سرپرست.
 	Supervisor string `json:"supervisor"`
 	// `listen` (پیش‌فرض)، `whisper` یا `barge`.
 	Mode string `json:"mode,omitempty"`
@@ -1444,7 +1444,7 @@ type VoipLiveCreateConferenceParams struct {
 	Name string `json:"name"`
 	// شماره‌ها (حداکثر ۲۰).
 	Participants []string `json:"participants,omitempty"`
-	// شمارهٔ نمایشی.
+	// شماره نمایشی.
 	CallerID string `json:"callerId,omitempty"`
 }
 
@@ -1452,7 +1452,7 @@ type VoipLiveCreateConferenceParams struct {
 type VoipLiveAddParticipantParams struct {
 	// شماره.
 	Number string `json:"number"`
-	// شمارهٔ نمایشی.
+	// شماره نمایشی.
 	CallerID string `json:"callerId,omitempty"`
 }
 
@@ -1468,9 +1468,9 @@ type VoipCampaignCreateParams struct {
 	Numbers []string `json:"numbers,omitempty"`
 	// گروه دفترچه. یکی از `numbers` یا `contactGroupId` الزامی است.
 	ContactGroupID string `json:"contactGroupId,omitempty"`
-	// شمارهٔ نمایشی.
+	// شماره نمایشی.
 	CallerID string `json:"callerId,omitempty"`
-	// بازهٔ مجاز تماس (ساعت روز).
+	// بازه مجاز تماس (ساعت روز).
 	Window map[string]any `json:"window,omitempty"`
 	// تماس هم‌زمان (پیش‌فرض ۳).
 	Concurrency *int `json:"concurrency,omitempty"`
@@ -1478,7 +1478,7 @@ type VoipCampaignCreateParams struct {
 	Cps *int `json:"cps,omitempty"`
 	// تعداد تلاش (پیش‌فرض ۲).
 	MaxAttempts *int `json:"maxAttempts,omitempty"`
-	// فاصلهٔ تلاش دوباره (دقیقه، پیش‌فرض ۳۰).
+	// فاصله تلاش دوباره (دقیقه، پیش‌فرض ۳۰).
 	RetryDelayMin *int `json:"retryDelayMin,omitempty"`
 }
 
@@ -1492,7 +1492,7 @@ type VoipCampaignTargetsParams struct {
 
 // VoipCampaignCreateVoiceConfirmParams are the parameters of VoipCampaign.CreateVoiceConfirm: تأیید تلفنی
 type VoipCampaignCreateVoiceConfirmParams struct {
-	// شمارهٔ مخاطب.
+	// شماره مخاطب.
 	To string `json:"to"`
 	// `code` (کاربر کد را تایپ کند) یا `choice` (انتخاب با کلید).
 	Mode string `json:"mode"`
@@ -1518,7 +1518,7 @@ type VoipRecordsListParams struct {
 	Unheard string `json:"unheard,omitempty"`
 }
 
-// VoipReportsSummaryParams are the parameters of VoipReports.Summary: خلاصهٔ تماس‌ها
+// VoipReportsSummaryParams are the parameters of VoipReports.Summary: خلاصه تماس‌ها
 type VoipReportsSummaryParams struct {
 	// آغاز بازه.
 	From time.Time `json:"from"`
@@ -1572,7 +1572,7 @@ type VoipReportsAddBlockParams struct {
 	Reason string `json:"reason,omitempty"`
 }
 
-// VoipFlowSaveParams are the parameters of VoipFlow.Save: ذخیرهٔ پیش‌نویس بوم
+// VoipFlowSaveParams are the parameters of VoipFlow.Save: ذخیره پیش‌نویس بوم
 type VoipFlowSaveParams struct {
 	// نمودار بوم: `nodes` و `edges` (ساختار در راهنمای «بوم تماس»).
 	Graph map[string]any `json:"graph"`
@@ -1596,7 +1596,7 @@ type VoipFlowSimulateParams struct {
 	At *time.Time `json:"at,omitempty"`
 	// کلیدهای فشرده‌شده به ترتیب.
 	Keys []string `json:"keys,omitempty"`
-	// شناسهٔ گره‌های بی‌پاسخ.
+	// شناسه گره‌های بی‌پاسخ.
 	Unanswered []string `json:"unanswered,omitempty"`
 }
 
@@ -1654,7 +1654,7 @@ type VoipNotifyUpdateDialActionParams struct {
 	Enabled *bool `json:"enabled,omitempty"`
 }
 
-// VoipWorkspacesCreateParams are the parameters of VoipWorkspaces.Create: ساخت پروژهٔ VoIP
+// VoipWorkspacesCreateParams are the parameters of VoipWorkspaces.Create: ساخت پروژه VoIP
 type VoipWorkspacesCreateParams struct {
 	// نام پروژه (حداکثر ۸۰ نویسه).
 	Name string `json:"name"`
@@ -1662,15 +1662,15 @@ type VoipWorkspacesCreateParams struct {
 	Mode string `json:"mode"`
 }
 
-// VoipWorkspacesRenameParams are the parameters of VoipWorkspaces.Rename: تغییر نام پروژهٔ VoIP
+// VoipWorkspacesRenameParams are the parameters of VoipWorkspaces.Rename: تغییر نام پروژه VoIP
 type VoipWorkspacesRenameParams struct {
 	// نام تازه (حداکثر ۸۰ نویسه).
 	Name string `json:"name"`
 }
 
-// VoipWorkspacesPutServerParams are the parameters of VoipWorkspaces.PutServer: ذخیرهٔ تنظیم سرور
+// VoipWorkspacesPutServerParams are the parameters of VoipWorkspaces.PutServer: ذخیره تنظیم سرور
 type VoipWorkspacesPutServerParams struct {
-	// دامنهٔ SIP.
+	// دامنه SIP.
 	SIPDomain string `json:"sipDomain,omitempty"`
 	// آدرس اصلی سرور.
 	SIPHost string `json:"sipHost,omitempty"`
@@ -1688,9 +1688,9 @@ type VoipWorkspacesPutServerParams struct {
 	MaxChannels *int `json:"maxChannels,omitempty"`
 }
 
-// VoipWorkspacesAttachNumberParams are the parameters of VoipWorkspaces.AttachNumber: اتصال شمارهٔ خریداری‌شده
+// VoipWorkspacesAttachNumberParams are the parameters of VoipWorkspaces.AttachNumber: اتصال شماره خریداری‌شده
 type VoipWorkspacesAttachNumberParams struct {
-	// شناسهٔ شمارهٔ خریداری‌شده.
+	// شناسه شماره خریداری‌شده.
 	NumberID string `json:"numberId"`
 }
 
@@ -1726,9 +1726,9 @@ type VoipWorkspacesCreateTrunkParams struct {
 	IsDefault *bool `json:"isDefault,omitempty"`
 }
 
-// VoipWorkspacesTrunkPlatformParams are the parameters of VoipWorkspaces.TrunkPlatform: ساخت ترانک روی شمارهٔ ما
+// VoipWorkspacesTrunkPlatformParams are the parameters of VoipWorkspaces.TrunkPlatform: ساخت ترانک روی شماره ما
 type VoipWorkspacesTrunkPlatformParams struct {
-	// شناسهٔ شماره.
+	// شناسه شماره.
 	NumberID string `json:"numberId"`
 	// نام ترانک.
 	Name string `json:"name,omitempty"`

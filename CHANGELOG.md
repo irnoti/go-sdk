@@ -2,6 +2,12 @@
 
 All notable changes to this package are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-28
+
+### Changed
+- `model` is now optional in AI chat completions: without it the platform uses its default model and names it in the `model` field of the response. Calls that pass `model` work as before.
+- Refreshed the API descriptions in the doc comments and `docs/API.md`.
+
 ## [1.0.0] - 2026-12-07
 
 ### Added
