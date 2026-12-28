@@ -14,9 +14,9 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 | `c.SMS.GetMessage(ctx, id)` | `GET /sms/messages/{id}` | `sms.read` | yes | جزئیات یک پیام |
 | `c.SMS.ListLines(ctx)` | `GET /sms/lines` | `sms.read` | — | خطوط من |
 | `c.SMS.Scheduled(ctx)` | `GET /sms/scheduled` | `sms.read` | — | ارسال‌های زمان‌بندی‌شده و تدریجی |
-| `c.SMS.CancelBatch(ctx, id)` | `POST /sms/batches/{id}/cancel` | `sms.send` | — | لغو دستهٔ زمان‌بندی‌شده |
+| `c.SMS.CancelBatch(ctx, id)` | `POST /sms/batches/{id}/cancel` | `sms.send` | — | لغو دسته زمان‌بندی‌شده |
 | `c.SMS.BatchPause(ctx, id)` | `POST /sms/batches/{id}/pause` | `sms.send` | — | توقف ارسال تدریجی |
-| `c.SMS.BatchResume(ctx, id)` | `POST /sms/batches/{id}/resume` | `sms.send` | — | ادامهٔ ارسال تدریجی |
+| `c.SMS.BatchResume(ctx, id)` | `POST /sms/batches/{id}/resume` | `sms.send` | — | ادامه ارسال تدریجی |
 | `c.SMS.Check(ctx, id)` | `POST /sms/messages/{id}/check` | `sms.read` | — | استعلام فوری وضعیت تحویل |
 
 ## phonebook
@@ -34,7 +34,7 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 | `c.Phonebook.AddGroupMembers(ctx, id, &PhonebookAddGroupMembersParams{…})` | `POST /phonebook/groups/{id}/members` | `phonebook.write` | — | افزودن مخاطب موجود به گروه |
 | `c.Phonebook.RemoveGroupMember(ctx, id, contactId)` | `DELETE /phonebook/groups/{id}/contacts/{contactId}` | `phonebook.write` | — | خروج یک مخاطب از گروه |
 | `c.Phonebook.RemoveGroupMembers(ctx, id, &PhonebookRemoveGroupMembersParams{…})` | `POST /phonebook/groups/{id}/members/remove` | `phonebook.write` | — | خروج چند مخاطب از گروه |
-| `c.Phonebook.ListContacts(ctx, &PhonebookListContactsParams{…})` | `GET /phonebook/contacts` | `phonebook.read` | — | همهٔ مخاطبان |
+| `c.Phonebook.ListContacts(ctx, &PhonebookListContactsParams{…})` | `GET /phonebook/contacts` | `phonebook.read` | — | همه مخاطبان |
 | `c.Phonebook.CreateContact(ctx, &PhonebookCreateContactParams{…})` | `POST /phonebook/contacts` | `phonebook.write` | — | ساخت مخاطب |
 | `c.Phonebook.DeleteContacts(ctx, &PhonebookDeleteContactsParams{…})` | `POST /phonebook/contacts/delete` | `phonebook.write` | — | حذف گروهی مخاطبان |
 | `c.Phonebook.UpdateContact(ctx, id, &PhonebookUpdateContactParams{…})` | `PATCH /phonebook/contacts/{id}` | `phonebook.write` | — | ویرایش مخاطب |
@@ -45,7 +45,7 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 | Call | HTTP | Scope | Sandbox | What it does |
 |---|---|---|---|---|
 | `c.Broker.List(ctx)` | `GET /broker/bots` | `broker.read` | — | فهرست سرویس‌ها |
-| `c.Broker.Get(ctx, id)` | `GET /broker/bots/{id}` | `broker.read` | — | مشاهدهٔ یک ربات |
+| `c.Broker.Get(ctx, id)` | `GET /broker/bots/{id}` | `broker.read` | — | مشاهده یک ربات |
 | `c.Broker.Create(ctx, &BrokerCreateParams{…})` | `POST /broker/bots` | `broker.write` | — | ثبت سرویس |
 | `c.Broker.Rename(ctx, id, &BrokerRenameParams{…})` | `PATCH /broker/bots/{id}` | `broker.write` | — | ویرایش نام |
 | `c.Broker.ReplaceToken(ctx, id, &BrokerReplaceTokenParams{…})` | `PUT /broker/bots/{id}/token` | `broker.write` | — | تعویض توکن |
@@ -89,10 +89,10 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 | `c.Email.Report(ctx, &EmailReportParams{…})` | `GET /email/report` | `email.read` | — | گزارش مصرف و کیفیت ارسال |
 | `c.Email.OutboundCSV(ctx, &EmailOutboundCSVParams{…})` | `GET /email/outbound.csv` | `email.read` | — | خروجی CSV ارسال‌ها |
 | `c.Email.Counts(ctx, &EmailCountsParams{…})` | `GET /email/counts` | `email.read` | — | تعداد خوانده‌نشده‌ها |
-| `c.Email.Thread(ctx, threadId)` | `GET /email/threads/{threadId}` | `email.read` | — | رشتهٔ گفتگو |
+| `c.Email.Thread(ctx, threadId)` | `GET /email/threads/{threadId}` | `email.read` | — | رشته گفتگو |
 | `c.Email.Check(ctx, &EmailCheckParams{…})` | `POST /email/check` | `email.send` | — | اسپم‌سنج پیش از ارسال |
 | `c.Email.CheckSender(ctx, id)` | `POST /email/messages/{id}/check-sender` | `email.read` | — | بررسی اصالت فرستنده |
-| `c.Email.SaveDraft(ctx, &EmailSaveDraftParams{…})` | `POST /email/drafts` | `email.manage` | — | ذخیرهٔ پیش‌نویس |
+| `c.Email.SaveDraft(ctx, &EmailSaveDraftParams{…})` | `POST /email/drafts` | `email.manage` | — | ذخیره پیش‌نویس |
 | `c.Email.EmptyFolder(ctx, &EmailEmptyFolderParams{…})` | `POST /email/messages/empty` | `email.manage` | — | خالی‌کردن سطل زباله یا هرزنامه |
 | `c.Email.Sync(ctx, &EmailSyncParams{…})` | `POST /email/sync` | `email.read` | — | همگام‌سازی فوری صندوق |
 | `c.Email.ListMailboxes(ctx)` | `GET /email/mailboxes` | `email.read` | — | فهرست صندوق‌ها |
@@ -141,7 +141,7 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 |---|---|---|---|---|
 | `c.TTS.GetSay(ctx, &TTSGetSayParams{…})` | `GET /tts/say` | `tts.say` | yes | تبدیل متن به گفتار (GET) |
 | `c.TTS.SayPost(ctx, &TTSSayPostParams{…})` | `POST /tts/say` | `tts.say` | yes | تبدیل متن به گفتار (POST) |
-| `c.TTS.Info(ctx)` | `GET /public/tts/info` | — | — | صداها، قالب‌ها و تعرفهٔ TTS |
+| `c.TTS.Info(ctx)` | `GET /public/tts/info` | — | — | صداها، قالب‌ها و تعرفه TTS |
 
 ## ai
 
@@ -179,16 +179,16 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 | `c.Verify.Get(ctx, id)` | `GET /verify/sessions/{id}` | `verify.read` | — | وضعیت یک نشست |
 | `c.Verify.Cancel(ctx, id)` | `POST /verify/sessions/{id}/cancel` | `verify.send` | — | لغو نشست |
 | `c.Verify.Stats(ctx)` | `GET /verify/stats` | `verify.read` | — | آمار تأیید |
-| `c.Verify.PublicInfo(ctx, token)` | `GET /verify/{token}` | — | — | اطلاعات صفحهٔ تأیید |
+| `c.Verify.PublicInfo(ctx, token)` | `GET /verify/{token}` | — | — | اطلاعات صفحه تأیید |
 | `c.Verify.PublicConfirm(ctx, token, &VerifyPublicConfirmParams{…})` | `POST /verify/{token}/confirm` | — | — | تأیید نشست با کاربر |
-| `c.Verify.PublicResend(ctx, token)` | `POST /verify/{token}/resend` | — | — | ارسال دوبارهٔ کد |
+| `c.Verify.PublicResend(ctx, token)` | `POST /verify/{token}/resend` | — | — | ارسال دوباره کد |
 
 ## services
 
 | Call | HTTP | Scope | Sandbox | What it does |
 |---|---|---|---|---|
 | `c.Services.Availability(ctx)` | `GET /services/availability` | `sms.read` | — | سرویس‌های فعال |
-| `c.Services.Prices(ctx)` | `GET /services/prices` | `sms.read` | — | تعرفهٔ سرویس‌ها |
+| `c.Services.Prices(ctx)` | `GET /services/prices` | `sms.read` | — | تعرفه سرویس‌ها |
 | `c.Services.IntlRates(ctx)` | `GET /services/international/rates` | `sms.read` | — | نرخ پیامک بین‌المللی |
 | `c.Services.Voicefiles(ctx)` | `GET /services/voicefile/files` | `sms.read` | — | پیام‌های صوتی آماده |
 | `c.Services.SmartApps(ctx)` | `GET /services/smart/apps` | `sms.read` | — | اپ‌های اعلان برای ارسال هوشمند |
@@ -205,9 +205,9 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 
 | Call | HTTP | Scope | Sandbox | What it does |
 |---|---|---|---|---|
-| `c.Voip.Price(ctx)` | `GET /voip/price` | `sms.read` | — | تعرفهٔ تماس |
+| `c.Voip.Price(ctx)` | `GET /voip/price` | `sms.read` | — | تعرفه تماس |
 | `c.Voip.Call(ctx, &VoipCallParams{…})` | `POST /voip/calls` | `sms.send` | — | برقراری تماس (Click-to-Call) |
-| `c.Voip.Calls(ctx, &VoipCallsParams{…})` | `GET /voip/calls` | `sms.read` | — | تاریخچهٔ تماس‌ها |
+| `c.Voip.Calls(ctx, &VoipCallsParams{…})` | `GET /voip/calls` | `sms.read` | — | تاریخچه تماس‌ها |
 | `c.Voip.Otp(ctx)` | `POST /voip/otp` | `sms.send` | — | کد تأیید صوتی |
 | `c.Voip.Live(ctx)` | `GET /voip/live` | `sms.read` | — | تماس‌های زنده |
 
@@ -217,7 +217,7 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 |---|---|---|---|---|
 | `c.LinkTracker.Send(ctx, &LinkTrackerSendParams{…})` | `POST /link-tracker/send` | `sms.send` | — | ارسال با لینک کوتاه ردیابی‌شده |
 | `c.LinkTracker.Holdouts(ctx)` | `GET /link-tracker/holdouts` | `sms.read` | — | آزمون‌های در انتظار تصمیم |
-| `c.LinkTracker.HoldoutNow(ctx, id)` | `POST /link-tracker/holdouts/{id}/send-now` | `sms.send` | — | تعیین فوری برندهٔ آزمون |
+| `c.LinkTracker.HoldoutNow(ctx, id)` | `POST /link-tracker/holdouts/{id}/send-now` | `sms.send` | — | تعیین فوری برنده آزمون |
 | `c.LinkTracker.Campaigns(ctx)` | `GET /link-tracker/campaigns` | `sms.read` | — | کمپین‌های لینک‌دار |
 | `c.LinkTracker.Campaign(ctx, batchId)` | `GET /link-tracker/campaigns/{batchId}` | `sms.read` | — | گزارش کمپین لینک‌دار |
 
@@ -227,7 +227,7 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 |---|---|---|---|---|
 | `c.NumberBanks.List(ctx)` | `GET /number-banks` | `sms.read` | — | فهرست بانک‌های شماره |
 | `c.NumberBanks.Facets(ctx, id)` | `GET /number-banks/{id}/facets` | `sms.read` | — | فیلترهای بانک |
-| `c.NumberBanks.Quote(ctx, &NumberBanksQuoteParams{…})` | `POST /number-banks/quote` | `sms.read` | — | برآورد هزینهٔ ارسال از بانک |
+| `c.NumberBanks.Quote(ctx, &NumberBanksQuoteParams{…})` | `POST /number-banks/quote` | `sms.read` | — | برآورد هزینه ارسال از بانک |
 | `c.NumberBanks.Send(ctx, &NumberBanksSendParams{…})` | `POST /number-banks/send` | `sms.send` | — | ارسال به شماره‌های بانک |
 
 ## projectSms
@@ -236,9 +236,9 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 |---|---|---|---|---|
 | `c.ProjectSMS.Send(ctx, &ProjectSMSSendParams{…})` | `POST /project-sms/send` | `project.sms.send` | — | ارسال پیامک پروژه |
 | `c.ProjectSMS.Pattern(ctx, &ProjectSMSPatternParams{…})` | `POST /project-sms/pattern` | `project.sms.send` | — | ارسال پترن پروژه |
-| `c.ProjectSMS.Quote(ctx, &ProjectSMSQuoteParams{…})` | `POST /project-sms/quote` | `project.sms.read` | — | برآورد هزینهٔ پیامک پروژه |
+| `c.ProjectSMS.Quote(ctx, &ProjectSMSQuoteParams{…})` | `POST /project-sms/quote` | `project.sms.read` | — | برآورد هزینه پیامک پروژه |
 | `c.ProjectSMS.Messages(ctx, &ProjectSMSMessagesParams{…})` | `GET /project-sms/messages` | `project.sms.read` | — | پیام‌های پروژه |
-| `c.ProjectSMS.Usage(ctx, &ProjectSMSUsageParams{…})` | `GET /project-sms/usage` | `project.sms.read` | — | مصرف بستهٔ پروژه |
+| `c.ProjectSMS.Usage(ctx, &ProjectSMSUsageParams{…})` | `GET /project-sms/usage` | `project.sms.read` | — | مصرف بسته پروژه |
 
 ## bots
 
@@ -264,7 +264,7 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 | `c.Push.GetApp(ctx, id)` | `GET /sdk-apps/{id}` | `broker.read` | — | جزئیات اپ پوش |
 | `c.Push.CreateApp(ctx, &PushCreateAppParams{…})` | `POST /sdk-apps` | `broker.write` | — | ساخت اپ پوش |
 | `c.Push.UpdateApp(ctx, id, &PushUpdateAppParams{…})` | `PATCH /sdk-apps/{id}` | `broker.write` | — | ویرایش اپ پوش |
-| `c.Push.AppCredential(ctx, id, &PushAppCredentialParams{…})` | `PUT /sdk-apps/{id}/credential` | `broker.write` | — | جایگزینی اعتبارنامهٔ Firebase |
+| `c.Push.AppCredential(ctx, id, &PushAppCredentialParams{…})` | `PUT /sdk-apps/{id}/credential` | `broker.write` | — | جایگزینی اعتبارنامه Firebase |
 | `c.Push.RotateApp(ctx, id)` | `POST /sdk-apps/{id}/rotate-key` | `broker.write` | — | چرخش کلید عمومی |
 | `c.Push.MoveApp(ctx, id, &PushMoveAppParams{…})` | `POST /sdk-apps/{id}/move` | `broker.write` | — | انتقال اپ به پروژه |
 | `c.Push.DeleteApp(ctx, id)` | `DELETE /sdk-apps/{id}` | `broker.write` | — | حذف اپ پوش |
@@ -368,7 +368,7 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 | `c.VoipCampaign.Cancel(ctx, id)` | `POST /voip/campaigns/{id}/cancel` | `sms.send` | — | لغو کمپین |
 | `c.VoipCampaign.CreateVoiceConfirm(ctx, &VoipCampaignCreateVoiceConfirmParams{…})` | `POST /voice-confirm` | `sms.send` | — | تأیید تلفنی |
 | `c.VoipCampaign.ListVoiceConfirm(ctx)` | `GET /voice-confirm` | `sms.read` | — | فهرست تأییدهای تلفنی |
-| `c.VoipCampaign.GetVoiceConfirm(ctx, id)` | `GET /voice-confirm/{id}` | `sms.read` | — | نتیجهٔ تأیید تلفنی |
+| `c.VoipCampaign.GetVoiceConfirm(ctx, id)` | `GET /voice-confirm/{id}` | `sms.read` | — | نتیجه تأیید تلفنی |
 | `c.VoipCampaign.OtpVoices(ctx)` | `GET /voip/otp-voices` | `sms.read` | — | صداهای کد تأیید صوتی |
 
 ## voipRecords
@@ -385,13 +385,13 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 
 | Call | HTTP | Scope | Sandbox | What it does |
 |---|---|---|---|---|
-| `c.VoipReports.Summary(ctx, &VoipReportsSummaryParams{…})` | `GET /voip/reports/summary` | `sms.read` | — | خلاصهٔ تماس‌ها |
+| `c.VoipReports.Summary(ctx, &VoipReportsSummaryParams{…})` | `GET /voip/reports/summary` | `sms.read` | — | خلاصه تماس‌ها |
 | `c.VoipReports.Calls(ctx, &VoipReportsCallsParams{…})` | `GET /voip/reports/calls` | `sms.read` | — | گزارش تماس‌ها |
 | `c.VoipReports.CSV(ctx, &VoipReportsCSVParams{…})` | `GET /voip/reports/calls.csv` | `sms.read` | — | خروجی CSV تماس‌ها |
 | `c.VoipReports.ListBlock(ctx)` | `GET /voip/blocklist` | `sms.read` | — | فهرست مسدودی |
 | `c.VoipReports.AddBlock(ctx, &VoipReportsAddBlockParams{…})` | `POST /voip/blocklist` | `sms.send` | — | مسدود کردن شماره |
 | `c.VoipReports.RemoveBlock(ctx, id)` | `DELETE /voip/blocklist/{id}` | `sms.send` | — | رفع مسدودی |
-| `c.VoipReports.PricingMine(ctx)` | `GET /voip/pricing` | `sms.read` | — | تعرفهٔ VoIP حساب من |
+| `c.VoipReports.PricingMine(ctx)` | `GET /voip/pricing` | `sms.read` | — | تعرفه VoIP حساب من |
 
 ## voipFlow
 
@@ -399,7 +399,7 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 |---|---|---|---|---|
 | `c.VoipFlow.List(ctx)` | `GET /voip/flows` | `sms.read` | — | بوم‌های مسیر تماس |
 | `c.VoipFlow.Get(ctx, numberId)` | `GET /voip/flows/{numberId}` | `sms.read` | — | بوم یک شماره |
-| `c.VoipFlow.Save(ctx, numberId, &VoipFlowSaveParams{…})` | `PUT /voip/flows/{numberId}` | `sms.send` | — | ذخیرهٔ پیش‌نویس بوم |
+| `c.VoipFlow.Save(ctx, numberId, &VoipFlowSaveParams{…})` | `PUT /voip/flows/{numberId}` | `sms.send` | — | ذخیره پیش‌نویس بوم |
 | `c.VoipFlow.Delete(ctx, numberId)` | `DELETE /voip/flows/{numberId}` | `sms.send` | — | حذف بوم |
 | `c.VoipFlow.Publish(ctx, numberId, &VoipFlowPublishParams{…})` | `POST /voip/flows/{numberId}/publish` | `sms.send` | — | انتشار بوم |
 | `c.VoipFlow.Unpublish(ctx, numberId)` | `POST /voip/flows/{numberId}/unpublish` | `sms.send` | — | لغو انتشار |
@@ -427,18 +427,18 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 | Call | HTTP | Scope | Sandbox | What it does |
 |---|---|---|---|---|
 | `c.VoipWorkspaces.List(ctx)` | `GET /voip/workspaces` | `sms.read` | — | فهرست پروژه‌های VoIP |
-| `c.VoipWorkspaces.Create(ctx, &VoipWorkspacesCreateParams{…})` | `POST /voip/workspaces` | `sms.send` | — | ساخت پروژهٔ VoIP |
-| `c.VoipWorkspaces.Get(ctx, id)` | `GET /voip/workspaces/{id}` | `sms.read` | — | جزئیات پروژهٔ VoIP |
-| `c.VoipWorkspaces.Rename(ctx, id, &VoipWorkspacesRenameParams{…})` | `PATCH /voip/workspaces/{id}` | `sms.send` | — | تغییر نام پروژهٔ VoIP |
-| `c.VoipWorkspaces.Delete(ctx, id)` | `DELETE /voip/workspaces/{id}` | `sms.send` | — | حذف پروژهٔ VoIP |
+| `c.VoipWorkspaces.Create(ctx, &VoipWorkspacesCreateParams{…})` | `POST /voip/workspaces` | `sms.send` | — | ساخت پروژه VoIP |
+| `c.VoipWorkspaces.Get(ctx, id)` | `GET /voip/workspaces/{id}` | `sms.read` | — | جزئیات پروژه VoIP |
+| `c.VoipWorkspaces.Rename(ctx, id, &VoipWorkspacesRenameParams{…})` | `PATCH /voip/workspaces/{id}` | `sms.send` | — | تغییر نام پروژه VoIP |
+| `c.VoipWorkspaces.Delete(ctx, id)` | `DELETE /voip/workspaces/{id}` | `sms.send` | — | حذف پروژه VoIP |
 | `c.VoipWorkspaces.RotateAgent(ctx, id)` | `POST /voip/workspaces/{id}/agent/rotate` | `sms.send` | — | چرخش توکن عامل سانترال |
 | `c.VoipWorkspaces.GetServer(ctx, id)` | `GET /voip/workspaces/{id}/server` | `sms.read` | — | خواندن تنظیم سرور |
-| `c.VoipWorkspaces.PutServer(ctx, id, &VoipWorkspacesPutServerParams{…})` | `PUT /voip/workspaces/{id}/server` | `sms.send` | — | ذخیرهٔ تنظیم سرور |
-| `c.VoipWorkspaces.AttachNumber(ctx, id, &VoipWorkspacesAttachNumberParams{…})` | `POST /voip/workspaces/{id}/numbers` | `sms.send` | — | اتصال شمارهٔ خریداری‌شده |
+| `c.VoipWorkspaces.PutServer(ctx, id, &VoipWorkspacesPutServerParams{…})` | `PUT /voip/workspaces/{id}/server` | `sms.send` | — | ذخیره تنظیم سرور |
+| `c.VoipWorkspaces.AttachNumber(ctx, id, &VoipWorkspacesAttachNumberParams{…})` | `POST /voip/workspaces/{id}/numbers` | `sms.send` | — | اتصال شماره خریداری‌شده |
 | `c.VoipWorkspaces.DetachNumber(ctx, id, numberId)` | `DELETE /voip/workspaces/{id}/numbers/{numberId}` | `sms.send` | — | جدا کردن شماره از پروژه |
 | `c.VoipWorkspaces.RegisterOwnNumbers(ctx, id, &VoipWorkspacesRegisterOwnNumbersParams{…})` | `POST /voip/workspaces/{id}/own-numbers` | `sms.send` | — | ثبت شماره‌های خودتان |
 | `c.VoipWorkspaces.CreateTrunk(ctx, id, &VoipWorkspacesCreateTrunkParams{…})` | `POST /voip/workspaces/{id}/trunks` | `sms.send` | — | ساخت ترانک سفارشی |
-| `c.VoipWorkspaces.TrunkPlatform(ctx, id, &VoipWorkspacesTrunkPlatformParams{…})` | `POST /voip/workspaces/{id}/trunks/platform` | `sms.send` | — | ساخت ترانک روی شمارهٔ ما |
+| `c.VoipWorkspaces.TrunkPlatform(ctx, id, &VoipWorkspacesTrunkPlatformParams{…})` | `POST /voip/workspaces/{id}/trunks/platform` | `sms.send` | — | ساخت ترانک روی شماره ما |
 | `c.VoipWorkspaces.UpdateTrunk(ctx, id, trunkId, &VoipWorkspacesUpdateTrunkParams{…})` | `PUT /voip/workspaces/{id}/trunks/{trunkId}` | `sms.send` | — | ویرایش ترانک |
 | `c.VoipWorkspaces.LoginTrunk(ctx, id, trunkId)` | `POST /voip/workspaces/{id}/trunks/{trunkId}/login` | `sms.send` | — | ورود ترانک |
 | `c.VoipWorkspaces.SyncTrunk(ctx, id, trunkId)` | `POST /voip/workspaces/{id}/trunks/{trunkId}/sync` | `sms.send` | — | همگام‌سازی ترانک |
