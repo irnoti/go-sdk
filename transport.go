@@ -45,8 +45,7 @@ func WithBaseURL(u string) Option { return func(c *config) { c.baseURL = strings
 // WithHTTPClient replaces the default http.Client (its Timeout is then yours to set).
 func WithHTTPClient(h *http.Client) Option { return func(c *config) { c.http = h } }
 
-// WithRetries sets extra attempts for network errors and 5xx answers on calls that are safe to repeat:
-// GETs and calls carrying an IdempotencyKey (default 1).
+// WithRetries sets the number of extra attempts (default 1); see docs/RELIABILITY.md for what is retried.
 func WithRetries(n int) Option { return func(c *config) { c.retries = n } }
 
 // WithTimeout sets the per-request timeout of the default http.Client (default 15s).
