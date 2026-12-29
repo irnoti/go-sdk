@@ -238,3 +238,40 @@ func TestWebhookVerification(t *testing.T) {
 		t.Fatal("expected an error")
 	}
 }
+
+func TestShortRateLimitIsWaitedOutEvenWithoutAKey(t *testing.T) {
+	srv, calls := server(t, func(n int, w http.ResponseWriter) {
+		if n == 1 {
+			w.Header().Set("Retry-After", "0")
+			jsonReply(w, 429, `{}`)
+			return
+		}
+		jsonReply(w, 200, `{"batchId":"9"}`)
+	})
+	c := New("k", WithBaseURL(srv.URL))
+	res, err := c.SMS.Send(context.Background(), &SMSSendParams{To: "0912", Text: "x"})
+	if err != nil || res.(map[string]any)["batchId"] != "9" || len(*calls) != 2 {
+		t.Fatalf("res=%v err=%v calls=%d", res, err, len(*calls))
+	}
+}
+
+func TestLongRateLimitIsReturnedAtOnce(t *testing.T) {
+	srv, calls := server(t, func(_ int, w http.ResponseWriter) {
+		w.Header().Set("Retry-After", "3600")
+		jsonReply(w, 429, `{}`)
+	})
+	c := New("k", WithBaseURL(srv.URL))
+	_, err := c.SMS.Send(context.Background(), &SMSSendParams{To: "0912", Text: "x", IdempotencyKey: "k1"})
+	if err == nil || len(*calls) != 1 {
+		t.Fatalf("err=%v calls=%d", err, len(*calls))
+	}
+}
+
+func TestKeyDoesNotMakeAnIgnoringEndpointRetryable(t *testing.T) {
+	srv, calls := server(t, func(_ int, w http.ResponseWriter) { jsonReply(w, 503, `{}`) })
+	c := New("k", WithBaseURL(srv.URL))
+	_, err := c.Request(context.Background(), "POST", "/phonebook/groups", RequestOptions{Headers: map[string]string{"Idempotency-Key": "k1"}})
+	if err == nil || len(*calls) != 1 {
+		t.Fatalf("err=%v calls=%d", err, len(*calls))
+	}
+}
